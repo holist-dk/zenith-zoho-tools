@@ -1,0 +1,394 @@
+/**
+ * Zenith Zoho Calculator styles.
+ *
+ * Scoped under .zenith-zoho-calculator to avoid conflicting with Elementor.
+ * Visual tokens inspected from https://zenithinnovations.net/zoho-consultancy-plans/
+ */
+
+.zenith-zoho-calculator {
+	--zzc-brand: #a72049;
+	--zzc-brand-hover: #8e1b3e;
+	--zzc-ink: #222429;
+	--zzc-muted: #777777;
+	--zzc-slate: #64748b;
+	--zzc-border: #e2e8f0;
+	--zzc-bg: #f8fafc;
+	--zzc-card: #ffffff;
+	--zzc-focus: #a72049;
+	--zzc-radius-card: 12px;
+	--zzc-radius-btn: 5px;
+	--zzc-radius-option: 8px;
+	--zzc-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+	--zzc-font-body: "Open Sans", sans-serif;
+	--zzc-font-heading: Jost, sans-serif;
+	--zzc-max: 720px;
+
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--zzc-max);
+	margin: 0 auto 2.5rem;
+	font-family: var(--zzc-font-body);
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--zzc-muted);
+}
+
+.zenith-zoho-calculator *,
+.zenith-zoho-calculator *::before,
+.zenith-zoho-calculator *::after {
+	box-sizing: border-box;
+}
+
+.zenith-zoho-calculator__shell {
+	background: var(--zzc-card);
+	border-radius: var(--zzc-radius-card);
+	box-shadow: var(--zzc-shadow);
+	padding: 2rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+	.zenith-zoho-calculator__shell {
+		padding: 2.75rem 2.5rem;
+	}
+}
+
+.zenith-zoho-calculator__eyebrow {
+	margin: 0 0 0.75rem;
+	font-family: var(--zzc-font-body);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--zzc-brand);
+	text-align: center;
+}
+
+.zenith-zoho-calculator__heading,
+.zenith-zoho-calculator__plan-name {
+	margin: 0 0 0.75rem;
+	font-family: var(--zzc-font-heading);
+	font-weight: 700;
+	color: var(--zzc-ink);
+	line-height: 1.25;
+	text-align: center;
+}
+
+.zenith-zoho-calculator__heading {
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.zenith-zoho-calculator__plan-name {
+	font-size: clamp(2rem, 4vw, 2.75rem);
+	margin-top: 0.25rem;
+	margin-bottom: 0.5rem;
+}
+
+.zenith-zoho-calculator__intro,
+.zenith-zoho-calculator__result-label,
+.zenith-zoho-calculator__explanation {
+	margin: 0 auto 1.5rem;
+	max-width: 36rem;
+	text-align: center;
+	color: var(--zzc-slate);
+	font-size: 15px;
+}
+
+.zenith-zoho-calculator__result-label {
+	margin-bottom: 0.35rem;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.zenith-zoho-calculator__field {
+	margin-bottom: 1.25rem;
+}
+
+.zenith-zoho-calculator__label,
+.zenith-zoho-calculator__question-label {
+	display: block;
+	margin-bottom: 0.65rem;
+	font-family: var(--zzc-font-heading);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--zzc-ink);
+}
+
+.zenith-zoho-calculator__question-label {
+	padding: 0;
+	margin-bottom: 1rem;
+	text-align: center;
+	font-size: 1.2rem;
+}
+
+.zenith-zoho-calculator__textarea {
+	display: block;
+	width: 100%;
+	min-height: 140px;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--zzc-border);
+	border-radius: var(--zzc-radius-option);
+	background: var(--zzc-bg);
+	color: var(--zzc-ink);
+	font-family: var(--zzc-font-body);
+	font-size: 15px;
+	line-height: 1.55;
+	resize: vertical;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zenith-zoho-calculator__textarea::placeholder {
+	color: #94a3b8;
+}
+
+.zenith-zoho-calculator__textarea:hover {
+	border-color: #cbd5e1;
+}
+
+.zenith-zoho-calculator__textarea:focus {
+	outline: none;
+	border-color: var(--zzc-brand);
+	box-shadow: 0 0 0 3px rgba(167, 32, 73, 0.18);
+	background: #fff;
+}
+
+.zenith-zoho-calculator__actions {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+
+.zenith-zoho-calculator__actions--center {
+	flex-direction: column;
+	justify-content: center;
+	margin-top: 1.75rem;
+}
+
+.zenith-zoho-calculator__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	min-height: 48px;
+	padding: 14px 28px;
+	border: 1px solid transparent;
+	border-radius: var(--zzc-radius-btn);
+	font-family: var(--zzc-font-heading);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.zenith-zoho-calculator__btn:focus-visible,
+.zenith-zoho-calculator__option:focus-within,
+.zenith-zoho-calculator__link-btn:focus-visible,
+.zenith-zoho-calculator__textarea:focus-visible {
+	outline: 2px solid var(--zzc-focus);
+	outline-offset: 2px;
+}
+
+.zenith-zoho-calculator__btn--primary {
+	background: var(--zzc-brand);
+	color: #fff;
+}
+
+.zenith-zoho-calculator__btn--primary:hover,
+.zenith-zoho-calculator__btn--primary:focus {
+	background: var(--zzc-brand-hover);
+	color: #fff;
+	text-decoration: none;
+}
+
+.zenith-zoho-calculator__btn:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+.zenith-zoho-calculator__link-btn {
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0.5rem;
+	margin-top: 0.35rem;
+	font-family: var(--zzc-font-body);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--zzc-slate);
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.zenith-zoho-calculator__link-btn:hover {
+	color: var(--zzc-brand);
+}
+
+.zenith-zoho-calculator__step {
+	margin: 0 0 1rem;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--zzc-slate);
+}
+
+.zenith-zoho-calculator__fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.zenith-zoho-calculator__options {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.65rem;
+	margin-bottom: 1.25rem;
+}
+
+.zenith-zoho-calculator__option {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0.65rem 1rem;
+	border: 1px solid var(--zzc-border);
+	border-radius: var(--zzc-radius-option);
+	background: var(--zzc-bg);
+	color: var(--zzc-ink);
+	font-family: var(--zzc-font-body);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+	user-select: none;
+}
+
+.zenith-zoho-calculator__option:hover {
+	border-color: #cbd5e1;
+	background: #fff;
+}
+
+.zenith-zoho-calculator__option-input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.zenith-zoho-calculator__option:has(.zenith-zoho-calculator__option-input:checked) {
+	border-color: var(--zzc-brand);
+	background: rgba(167, 32, 73, 0.06);
+	color: var(--zzc-brand);
+	box-shadow: inset 0 0 0 1px var(--zzc-brand);
+}
+
+.zenith-zoho-calculator__option:has(.zenith-zoho-calculator__option-input:focus-visible) {
+	outline: 2px solid var(--zzc-focus);
+	outline-offset: 2px;
+}
+
+.zenith-zoho-calculator__plan-price {
+	margin: 0;
+	text-align: center;
+	font-family: var(--zzc-font-heading);
+	font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+	font-weight: 700;
+	color: var(--zzc-ink);
+}
+
+.zenith-zoho-calculator__plan-hours {
+	margin: 0.35rem 0 1.5rem;
+	text-align: center;
+	color: var(--zzc-slate);
+	font-size: 15px;
+}
+
+.zenith-zoho-calculator__based-on {
+	margin-top: 0.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--zzc-border);
+}
+
+.zenith-zoho-calculator__based-on-title {
+	margin: 0 0 0.85rem;
+	font-family: var(--zzc-font-heading);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--zzc-ink);
+	text-align: center;
+}
+
+.zenith-zoho-calculator__signals {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.zenith-zoho-calculator__signal {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.4rem 0.75rem;
+	border-radius: 999px;
+	background: var(--zzc-bg);
+	border: 1px solid var(--zzc-border);
+	color: var(--zzc-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zenith-zoho-calculator__explanation {
+	margin-bottom: 0;
+}
+
+.zenith-zoho-calculator__error {
+	margin: 0.5rem 0 0;
+	color: #b91c1c;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zenith-zoho-calculator.is-loading .zenith-zoho-calculator__shell {
+	opacity: 0.72;
+	pointer-events: none;
+}
+
+@media (max-width: 640px) {
+	.zenith-zoho-calculator {
+		margin-bottom: 1.75rem;
+	}
+
+	.zenith-zoho-calculator__shell {
+		padding: 1.5rem 1rem;
+		border-radius: 10px;
+	}
+
+	.zenith-zoho-calculator__actions {
+		justify-content: stretch;
+	}
+
+	.zenith-zoho-calculator__btn {
+		width: 100%;
+	}
+
+	.zenith-zoho-calculator__option {
+		flex: 1 1 calc(50% - 0.65rem);
+		justify-content: center;
+		text-align: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zenith-zoho-calculator__btn,
+	.zenith-zoho-calculator__option,
+	.zenith-zoho-calculator__textarea {
+		transition: none;
+	}
+}

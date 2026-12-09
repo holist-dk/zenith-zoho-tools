@@ -1,0 +1,45 @@
+# Ignore OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Logs / local env
+*.log
+.env
+.env.*
+
+# Node (if a plugin adds package tooling later)
+node_modules/
+npm-debug.log*
+
+# PHP / Composer (per-plugin vendors ignored if added)
+**/vendor/
+composer.lock
+
+# WordPress local clutter if someone drops a WP tree here
+wp-content/
+wordpress/
+# Add these entries to the existing workspace-root .gitignore.
+# Keep the existing ignore rules; do not replace the current file blindly.
+
+# Local build output
+/dist/
+
+# Local-only environment and test configuration
+.env.local
+.env.*.local
+*.local.php
+
+# Local standalone live Cliq runner (keep local until it reads secrets from env vars)
+/plugins/zenith-zoho-tools/tests/run-cliq-live-test.php
+
+# PHP test/cache output
+.phpunit.cache/
+.phpunit.result.cache

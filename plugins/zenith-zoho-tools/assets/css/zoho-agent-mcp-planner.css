@@ -1,0 +1,555 @@
+/**
+ * Zoho Agent MCP Setup Planner.
+ * Scoped to .zenith-zoho-agent-mcp-planner. Tokens come from shared.css.
+ */
+
+.zenith-zoho-agent-mcp-planner {
+	width: 100%;
+	max-width: 840px;
+	margin: 0 auto 2.5rem;
+	font-family: var(--zzt-font-body);
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--zzt-muted);
+	overflow-wrap: anywhere;
+}
+
+.zenith-zoho-agent-mcp-planner__eyebrow {
+	margin: 0 0 0.75rem;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--zzt-brand);
+	text-align: center;
+}
+
+.zenith-zoho-agent-mcp-planner__heading {
+	margin: 0 0 0.75rem;
+	font-family: var(--zzt-font-heading);
+	font-weight: 700;
+	font-size: clamp(1.5rem, 2.5vw, 2rem);
+	line-height: 1.25;
+	color: var(--zzt-ink);
+	text-align: center;
+}
+
+.zenith-zoho-agent-mcp-planner__intro,
+.zenith-zoho-agent-mcp-planner__hint,
+.zenith-zoho-agent-mcp-planner__warning {
+	margin: 0 auto 1.25rem;
+	max-width: 40rem;
+	text-align: center;
+	color: var(--zzt-slate);
+	font-size: 15px;
+}
+
+.zenith-zoho-agent-mcp-planner__hint,
+.zenith-zoho-agent-mcp-planner__warning {
+	margin-top: 0.65rem;
+	margin-bottom: 0;
+	font-size: 13px;
+	text-align: left;
+}
+
+.zenith-zoho-agent-mcp-planner__warning {
+	margin-top: 0.75rem;
+	padding: 0.75rem 0.9rem;
+	border-left: 3px solid var(--zzt-brand);
+	background: var(--zzt-bg);
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__field {
+	margin-bottom: 1rem;
+}
+
+.zenith-zoho-agent-mcp-planner__label,
+.zenith-zoho-agent-mcp-planner__question-label {
+	display: block;
+	margin: 0 0 0.65rem;
+	padding: 0;
+	font-family: var(--zzt-font-heading);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__question-label {
+	margin-bottom: 1rem;
+	text-align: center;
+	font-size: 1.2rem;
+}
+
+.zenith-zoho-agent-mcp-planner__textarea,
+.zenith-zoho-agent-mcp-planner__other {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: var(--zzt-radius-option);
+	background: var(--zzt-bg);
+	color: var(--zzt-ink);
+	font-family: var(--zzt-font-body);
+	font-size: 16px;
+	line-height: 1.5;
+	resize: vertical;
+}
+
+.zenith-zoho-agent-mcp-planner__textarea {
+	min-height: 180px;
+}
+
+.zenith-zoho-agent-mcp-planner__other {
+	min-height: 88px;
+	margin-top: 0.75rem;
+}
+
+.zenith-zoho-agent-mcp-planner__textarea:focus,
+.zenith-zoho-agent-mcp-planner__other:focus {
+	outline: none;
+	border-color: var(--zzt-brand);
+	background: #fff;
+	box-shadow: 0 0 0 3px rgba(167, 32, 73, 0.18);
+}
+
+.zenith-zoho-agent-mcp-planner__examples {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1rem 0 1.25rem;
+}
+
+.zenith-zoho-agent-mcp-planner__example {
+	appearance: none;
+	min-height: 44px;
+	max-width: 100%;
+	padding: 0.55rem 0.85rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: 999px;
+	background: var(--zzt-bg);
+	color: var(--zzt-ink);
+	font-family: var(--zzt-font-body);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.3;
+	cursor: pointer;
+}
+
+.zenith-zoho-agent-mcp-planner__example:hover {
+	border-color: var(--zzt-brand);
+	color: var(--zzt-brand);
+	background: #fff;
+}
+
+.zenith-zoho-agent-mcp-planner__example:focus-visible,
+.zenith-zoho-agent-mcp-planner__ghost:focus-visible,
+.zenith-zoho-agent-mcp-planner__link-btn:focus-visible,
+.zenith-zoho-agent-mcp-planner__secondary-link:focus-visible {
+	outline: 2px solid var(--zzt-focus);
+	outline-offset: 2px;
+}
+
+.zenith-zoho-agent-mcp-planner__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+
+.zenith-zoho-agent-mcp-planner__actions--center {
+	flex-direction: column;
+	justify-content: center;
+}
+
+.zenith-zoho-agent-mcp-planner__actions .zenith-zoho-agent-mcp-planner__ghost:first-child {
+	margin-right: auto;
+}
+
+.zenith-zoho-agent-mcp-planner__ghost,
+.zenith-zoho-agent-mcp-planner__link-btn,
+.zenith-zoho-agent-mcp-planner__secondary-link {
+	appearance: none;
+	min-height: 44px;
+	padding: 0.65rem 0.9rem;
+	border: 0;
+	background: transparent;
+	color: var(--zzt-slate);
+	font-family: var(--zzt-font-body);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.zenith-zoho-agent-mcp-planner__ghost:hover,
+.zenith-zoho-agent-mcp-planner__link-btn:hover,
+.zenith-zoho-agent-mcp-planner__secondary-link:hover {
+	color: var(--zzt-brand);
+}
+
+.zenith-zoho-agent-mcp-planner__step {
+	margin: 0 0 1rem;
+	text-align: center;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.zenith-zoho-agent-mcp-planner__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+}
+
+.zenith-zoho-agent-mcp-planner__option {
+	display: flex;
+	align-items: flex-start;
+	flex: 1 1 100%;
+	min-height: 48px;
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: var(--zzt-radius-option);
+	background: var(--zzt-bg);
+	color: var(--zzt-ink);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.zenith-zoho-agent-mcp-planner__option-input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.zenith-zoho-agent-mcp-planner__option:has(.zenith-zoho-agent-mcp-planner__option-input:checked) {
+	border-color: var(--zzt-brand);
+	background: rgba(167, 32, 73, 0.06);
+	color: var(--zzt-brand);
+	box-shadow: inset 0 0 0 1px var(--zzt-brand);
+}
+
+.zenith-zoho-agent-mcp-planner__option:has(.zenith-zoho-agent-mcp-planner__option-input:focus-visible) {
+	outline: 2px solid var(--zzt-focus);
+	outline-offset: 2px;
+}
+
+.zenith-zoho-agent-mcp-planner__question-hint {
+	margin: 0.85rem 0 0;
+	text-align: center;
+	font-size: 13px;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__error {
+	margin: 0.65rem 0 0;
+	color: #9f1239;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.zenith-zoho-agent-mcp-planner__loading {
+	padding: 1.5rem 0.5rem 0.5rem;
+	text-align: center;
+}
+
+.zenith-zoho-agent-mcp-planner__loading-title {
+	margin: 0 0 0.5rem;
+	font-family: var(--zzt-font-heading);
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__loading-detail {
+	margin: 0;
+	min-height: 1.5em;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__section {
+	margin: 0 0 1.5rem;
+	padding-top: 0.25rem;
+}
+
+.zenith-zoho-agent-mcp-planner__section-title {
+	margin: 0 0 0.65rem;
+	font-family: var(--zzt-font-heading);
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--zzt-ink);
+	text-align: left;
+}
+
+.zenith-zoho-agent-mcp-planner__copy,
+.zenith-zoho-agent-mcp-planner__kicker {
+	margin: 0 0 0.65rem;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__kicker {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__list,
+.zenith-zoho-agent-mcp-planner__steps,
+.zenith-zoho-agent-mcp-planner__checklist {
+	margin: 0 0 0.85rem;
+	padding-left: 1.2rem;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__checklist {
+	list-style: none;
+	padding-left: 0;
+}
+
+.zenith-zoho-agent-mcp-planner__checklist li {
+	position: relative;
+	margin: 0 0 0.45rem;
+	padding-left: 1.6rem;
+}
+
+.zenith-zoho-agent-mcp-planner__checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.2rem;
+	width: 0.9rem;
+	height: 0.9rem;
+	border: 1px solid var(--zzt-slate);
+	border-radius: 2px;
+	background: #fff;
+}
+
+.zenith-zoho-agent-mcp-planner__list li,
+.zenith-zoho-agent-mcp-planner__steps li {
+	margin-bottom: 0.4rem;
+}
+
+.zenith-zoho-agent-mcp-planner__inventory {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0 0 0.5rem;
+}
+
+.zenith-zoho-agent-mcp-planner__tool {
+	padding: 1rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: var(--zzt-radius-card);
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.zenith-zoho-agent-mcp-planner__tool-name {
+	margin: 0 0 0.2rem;
+	font-family: var(--zzt-font-heading);
+	font-size: 1.05rem;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__kind {
+	margin: 0 0 0.65rem;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--zzt-brand);
+}
+
+.zenith-zoho-agent-mcp-planner__meta {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.45rem 1rem;
+	margin: 0;
+}
+
+.zenith-zoho-agent-mcp-planner__meta div {
+	min-width: 0;
+}
+
+.zenith-zoho-agent-mcp-planner__meta dt {
+	margin: 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__meta dd {
+	margin: 0;
+	color: var(--zzt-ink);
+	font-weight: 600;
+}
+
+.zenith-zoho-agent-mcp-planner__purpose {
+	margin: 0.75rem 0 0;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__risk {
+	display: inline-block;
+	padding: 0.05rem 0.4rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: 999px;
+	font-weight: 700;
+}
+
+.zenith-zoho-agent-mcp-planner__risk--low {
+	border-color: #64748b;
+}
+
+.zenith-zoho-agent-mcp-planner__risk--medium {
+	border-color: #a16207;
+}
+
+.zenith-zoho-agent-mcp-planner__risk--high,
+.zenith-zoho-agent-mcp-planner__risk--critical {
+	border-color: var(--zzt-brand);
+}
+
+.zenith-zoho-agent-mcp-planner__system {
+	margin: 0 0 0.75rem;
+	padding: 0.9rem 1rem;
+	border: 1px solid var(--zzt-border);
+	border-radius: var(--zzt-radius-option);
+	background: var(--zzt-bg);
+}
+
+.zenith-zoho-agent-mcp-planner__system h4 {
+	margin: 0 0 0.45rem;
+	font-family: var(--zzt-font-heading);
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__system p {
+	margin: 0.15rem 0;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__diagram {
+	margin: 0 0 0.75rem;
+	padding: 1rem;
+	overflow-x: auto;
+	border: 1px solid var(--zzt-border);
+	border-radius: var(--zzt-radius-option);
+	background: var(--zzt-bg);
+	color: var(--zzt-ink);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 13px;
+	line-height: 1.45;
+	white-space: pre-wrap;
+}
+
+.zenith-zoho-agent-mcp-planner__control {
+	margin: 0 0 0.75rem;
+}
+
+.zenith-zoho-agent-mcp-planner__control h4 {
+	margin: 0 0 0.15rem;
+	font-size: 14px;
+	color: var(--zzt-ink);
+}
+
+.zenith-zoho-agent-mcp-planner__control p {
+	margin: 0;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__cta {
+	margin-top: 0.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--zzt-border);
+}
+
+.zenith-zoho-agent-mcp-planner__cta .zenith-zoho-agent-mcp-planner__section-title,
+.zenith-zoho-agent-mcp-planner__cta .zenith-zoho-agent-mcp-planner__intro {
+	text-align: center;
+}
+
+.zenith-zoho-agent-mcp-planner__disclaimer,
+.zenith-zoho-agent-mcp-planner__seo {
+	margin: 1.25rem auto 0;
+	max-width: 42rem;
+	text-align: center;
+	font-size: 12px;
+	color: var(--zzt-slate);
+}
+
+.zenith-zoho-agent-mcp-planner__seo {
+	margin-top: 2rem;
+	text-align: left;
+	font-size: 15px;
+	line-height: 1.7;
+}
+
+.zenith-zoho-agent-mcp-planner__seo h2 {
+	margin: 0 0 0.75rem;
+	font-family: var(--zzt-font-heading);
+	font-size: clamp(1.35rem, 2vw, 1.75rem);
+	line-height: 1.3;
+	color: var(--zzt-ink);
+	text-align: center;
+}
+
+.zenith-zoho-agent-mcp-planner__seo p {
+	margin: 0 0 0.9rem;
+}
+
+.zenith-zoho-agent-mcp-planner [hidden] {
+	display: none !important;
+}
+
+@media (min-width: 768px) {
+	.zenith-zoho-agent-mcp-planner__option {
+		flex: 1 1 calc(50% - 0.65rem);
+	}
+
+	.zenith-zoho-agent-mcp-planner__meta {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.zenith-zoho-agent-mcp-planner__inventory {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 767px) {
+	.zenith-zoho-agent-mcp-planner {
+		margin-bottom: 1.75rem;
+	}
+
+	.zenith-zoho-agent-mcp-planner__actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.zenith-zoho-agent-mcp-planner__actions .zenith-zoho-agent-mcp-planner__ghost:first-child {
+		margin-right: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zenith-zoho-agent-mcp-planner__example,
+	.zenith-zoho-agent-mcp-planner__option {
+		transition: none;
+	}
+}
