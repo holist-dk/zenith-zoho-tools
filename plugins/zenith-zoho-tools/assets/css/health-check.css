@@ -1,269 +1,615 @@
 /**
- * Zoho Health Check styles — scoped under .zenith-zoho-health-check
+ * Zenith Zoho Health Check — assessment interface.
+ * Scoped to this tool only.
  */
 
 .zenith-zoho-health-check {
-	width: 100%;
-	max-width: var(--zzt-max);
-	margin: 0 auto 2.5rem;
-	font-family: var(--zzt-font-body);
+	box-sizing: border-box;
+	width: min(calc(100% - 40px), 1100px);
+	margin: 2.5rem auto;
+	color: #222429;
+	font-family: var(--zzt-font-body, "Open Sans", sans-serif);
 	font-size: 14px;
 	line-height: 1.6;
-	color: var(--zzt-muted);
 }
 
-.zenith-zoho-health-check__eyebrow {
-	margin: 0 0 0.75rem;
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--zzt-brand);
-	text-align: center;
+.zenith-zoho-health-check *,
+.zenith-zoho-health-check *::before,
+.zenith-zoho-health-check *::after {
+	box-sizing: border-box;
 }
 
-.zenith-zoho-health-check__heading,
-.zenith-zoho-health-check__level {
-	margin: 0 0 0.75rem;
-	font-family: var(--zzt-font-heading);
-	font-weight: 700;
-	color: var(--zzt-ink);
-	line-height: 1.25;
-	text-align: center;
+.zenith-zoho-health-check [hidden] {
+	display: none !important;
 }
 
-.zenith-zoho-health-check__heading {
-	font-size: clamp(1.5rem, 2.5vw, 2rem);
+/* Main assessment card */
+
+.zenith-zoho-health-check__assessment-card {
+	display: grid;
+	grid-template-columns: 290px minmax(0, 1fr);
+	overflow: hidden;
+	border: 1px solid #e5ded6;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 24px 70px rgba(25, 28, 35, 0.09);
 }
 
-.zenith-zoho-health-check__level {
-	font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-	margin-top: 0.25rem;
-}
+/* Sidebar */
 
-.zenith-zoho-health-check__intro,
-.zenith-zoho-health-check__note,
-.zenith-zoho-health-check__summary,
-.zenith-zoho-health-check__next-copy {
-	margin: 0 auto 1.25rem;
-	max-width: 36rem;
-	text-align: center;
-	color: var(--zzt-slate);
-	font-size: 15px;
-}
-
-.zenith-zoho-health-check__note {
-	font-size: 13px;
-	margin-bottom: 1.5rem;
-}
-
-.zenith-zoho-health-check__pillars {
+.zenith-zoho-health-check__sidebar {
+	position: relative;
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.5rem;
-	margin: 0 0 1.25rem;
+	overflow: hidden;
+	flex-direction: column;
+	justify-content: space-between;
+	min-width: 0;
+	background: #171d29;
+	color: #fff;
+	padding: 38px 30px 28px;
+}
+
+.zenith-zoho-health-check__sidebar::after {
+	position: absolute;
+	right: -105px;
+	bottom: -105px;
+	width: 260px;
+	height: 260px;
+	border-radius: 50%;
+	background: rgba(167, 32, 73, 0.36);
+	content: "";
+	filter: blur(70px);
+	pointer-events: none;
+}
+
+.zenith-zoho-health-check__sidebar-content {
+	position: relative;
+	z-index: 1;
+}
+
+.zenith-zoho-health-check__sidebar-icon {
+	display: grid;
+	width: 48px;
+	height: 48px;
+	place-items: center;
+	border-radius: 12px;
+	background: #a72049;
+	box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+.zenith-zoho-health-check__sidebar-icon svg {
+	width: 24px;
+	height: 24px;
+}
+
+.zenith-zoho-health-check__sidebar h2 {
+	margin: 30px 0 0;
+	color: #fff;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.zenith-zoho-health-check__sidebar-content > p:not(.zenith-zoho-health-check__sidebar-label) {
+	margin: 11px 0 0;
+	color: #b9c1ce;
+	font-size: 13px;
+	line-height: 1.75;
+}
+
+.zenith-zoho-health-check__sidebar-label {
+	margin: 34px 0 0;
+	color: #d889a2;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+}
+
+.zenith-zoho-health-check__area-list {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	gap: 17px;
+	margin: 19px 0 0;
 	padding: 0;
 	list-style: none;
 }
 
-.zenith-zoho-health-check__pillars li {
-	padding: 0.35rem 0.7rem;
-	border: 1px solid var(--zzt-border);
-	border-radius: 999px;
-	background: var(--zzt-bg);
-	color: var(--zzt-ink);
-	font-size: 12px;
-	font-weight: 600;
-}
-
-.zenith-zoho-health-check__actions {
+.zenith-zoho-health-check__area-list li {
 	display: flex;
-	justify-content: flex-end;
 	align-items: center;
-	gap: 0.75rem;
-	margin-top: 0.75rem;
+	gap: 11px;
+	color: rgba(255, 255, 255, 0.83);
+	font-size: 12px;
+	font-weight: 500;
 }
 
-.zenith-zoho-health-check__actions--center {
-	flex-direction: column;
-	justify-content: center;
+.zenith-zoho-health-check__area-list li span {
+	display: grid;
+	width: 27px;
+	height: 27px;
+	flex: 0 0 27px;
+	place-items: center;
+	border: 1px solid rgba(255, 255, 255, 0.15);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.06);
+	color: #dce1e8;
+	font-size: 9px;
+	font-weight: 700;
 }
+
+.zenith-zoho-health-check__sidebar-note {
+	position: relative;
+	z-index: 1;
+	margin: 30px 0 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	padding-top: 18px;
+	color: rgba(255, 255, 255, 0.52);
+	font-size: 10px;
+	line-height: 1.7;
+}
+
+/* Main workspace */
+
+.zenith-zoho-health-check__workspace {
+	min-width: 0;
+	min-height: 650px;
+	background: #fff;
+	padding: 48px;
+}
+
+.zenith-zoho-health-check__panel {
+	width: 100%;
+	max-width: 680px;
+	margin: 0 auto;
+}
+
+.zenith-zoho-health-check__eyebrow {
+	margin: 0;
+	color: #a72049;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.zenith-zoho-health-check__heading {
+	margin: 11px 0 0;
+	color: #17202d;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: clamp(29px, 3.5vw, 38px);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.16;
+}
+
+.zenith-zoho-health-check__intro {
+	max-width: 580px;
+	margin: 17px 0 0;
+	color: #64748b;
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+/* Intro feature cards */
+
+.zenith-zoho-health-check__intro-features {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 27px;
+}
+
+.zenith-zoho-health-check__intro-feature {
+	display: flex;
+	min-width: 0;
+	align-items: flex-start;
+	gap: 12px;
+	border: 1px solid #e7e2dc;
+	border-radius: 11px;
+	background: #faf8f5;
+	padding: 15px 13px;
+}
+
+.zenith-zoho-health-check__intro-feature > span {
+	flex: 0 0 auto;
+	color: #a72049;
+	font-size: 19px;
+	line-height: 1.2;
+}
+
+.zenith-zoho-health-check__intro-feature strong,
+.zenith-zoho-health-check__intro-feature small {
+	display: block;
+}
+
+.zenith-zoho-health-check__intro-feature strong {
+	color: #252832;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.45;
+}
+
+.zenith-zoho-health-check__intro-feature small {
+	margin-top: 4px;
+	color: #777;
+	font-size: 10px;
+	line-height: 1.5;
+}
+
+.zenith-zoho-health-check__begin-button {
+	margin-top: 29px;
+}
+
+.zenith-zoho-health-check__time-note {
+	margin: 12px 0 0;
+	color: #8a8a8a;
+	font-size: 11px;
+}
+
+/* Buttons */
+
+.zenith-zoho-health-check .zenith-zoho-tool__btn {
+	display: inline-flex;
+	min-height: 48px;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: #a72049;
+	box-shadow: 4px 4px 0 rgba(23, 29, 41, 0.13);
+	color: #fff;
+	padding: 13px 22px;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color 180ms ease,
+		box-shadow 180ms ease,
+		transform 180ms ease;
+}
+
+.zenith-zoho-health-check .zenith-zoho-tool__btn:hover {
+	transform: translate(-1px, -1px);
+	background: #8e1b3e;
+	box-shadow: 5px 5px 0 rgba(23, 29, 41, 0.16);
+	color: #fff;
+}
+
+.zenith-zoho-health-check .zenith-zoho-tool__btn:focus-visible,
+.zenith-zoho-health-check button:focus-visible,
+.zenith-zoho-health-check a:focus-visible,
+.zenith-zoho-health-check input:focus-visible,
+.zenith-zoho-health-check textarea:focus-visible {
+	outline: 2px solid #c54c70;
+	outline-offset: 3px;
+}
+
+.zenith-zoho-health-check button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+/* Question progress */
 
 .zenith-zoho-health-check__progress {
-	margin-bottom: 1.25rem;
+	margin: 0 0 34px;
 }
 
-.zenith-zoho-health-check__progress-track {
-	height: 8px;
-	border-radius: 999px;
-	background: var(--zzt-border);
-	overflow: hidden;
+.zenith-zoho-health-check__progress-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
 }
 
-.zenith-zoho-health-check__progress-bar {
-	height: 100%;
-	width: 0%;
-	background: var(--zzt-brand);
-	border-radius: 999px;
-	transition: width 0.2s ease;
+.zenith-zoho-health-check__progress-kicker {
+	margin: 0;
+	color: #a72049;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.13em;
 }
 
 .zenith-zoho-health-check__step {
-	margin: 0.65rem 0 0;
-	text-align: center;
-	font-size: 13px;
+	margin: 0;
+	color: #8a8a8a;
+	font-size: 11px;
 	font-weight: 600;
-	color: var(--zzt-slate);
+	text-align: right;
 }
 
+.zenith-zoho-health-check__progress-track {
+	height: 5px;
+	overflow: hidden;
+	border-radius: 99px;
+	background: #eeeae5;
+}
+
+.zenith-zoho-health-check__progress-bar {
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, #a72049, #d16586);
+	transition: width 300ms ease;
+}
+
+/* Dynamically rendered questions */
+
 .zenith-zoho-health-check__fieldset {
+	min-width: 0;
 	margin: 0;
-	padding: 0;
 	border: 0;
+	padding: 0;
 }
 
 .zenith-zoho-health-check__question-label {
 	display: block;
-	margin: 0 0 1rem;
+	margin: 0;
+	border: 0;
 	padding: 0;
-	font-family: var(--zzt-font-heading);
-	font-size: 1.15rem;
+	color: #17202d;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: clamp(23px, 3vw, 31px);
 	font-weight: 600;
-	color: var(--zzt-ink);
-	text-align: center;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
 }
 
 .zenith-zoho-health-check__options {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.65rem;
-	margin-bottom: 1rem;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-top: 25px;
 }
 
 .zenith-zoho-health-check__option {
+	position: relative;
 	display: flex;
+	min-width: 0;
+	min-height: 100px;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 0.2rem;
-	flex: 1 1 100%;
-	min-height: 44px;
-	padding: 0.85rem 1rem;
-	border: 1px solid var(--zzt-border);
-	border-radius: var(--zzt-radius-option);
-	background: var(--zzt-bg);
-	color: var(--zzt-ink);
-	font-family: var(--zzt-font-body);
-	font-size: 14px;
+	gap: 6px;
+	border: 1px solid #e3ded8;
+	border-radius: 11px;
+	background: #fbfaf8;
+	padding: 17px;
+	color: #252832;
+	font-size: 12px;
 	font-weight: 600;
-	cursor: pointer;
 	text-align: left;
-	transition: border-color 0.15s ease, background-color 0.15s ease;
-	user-select: none;
-}
-
-@media (min-width: 560px) {
-	.zenith-zoho-health-check__option {
-		flex: 1 1 calc(50% - 0.65rem);
-	}
-
-	.zenith-zoho-health-check__options[data-layout="chips"] .zenith-zoho-health-check__option {
-		flex: 0 1 auto;
-		align-items: center;
-	}
+	cursor: pointer;
+	transition:
+		border-color 160ms ease,
+		background-color 160ms ease,
+		transform 160ms ease,
+		box-shadow 160ms ease;
 }
 
 .zenith-zoho-health-check__option:hover {
-	border-color: #cbd5e1;
+	transform: translateY(-1px);
+	border-color: #c99aaa;
 	background: #fff;
 }
 
 .zenith-zoho-health-check__option-input {
 	position: absolute;
-	opacity: 0;
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
 	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	clip-path: inset(50%);
 }
 
 .zenith-zoho-health-check__option:has(.zenith-zoho-health-check__option-input:checked) {
-	border-color: var(--zzt-brand);
-	background: rgba(167, 32, 73, 0.06);
-	color: var(--zzt-brand);
-	box-shadow: inset 0 0 0 1px var(--zzt-brand);
+	border-color: #a72049;
+	background: #fcf5f7;
+	box-shadow: inset 0 0 0 1px #a72049;
 }
 
 .zenith-zoho-health-check__option:has(.zenith-zoho-health-check__option-input:focus-visible) {
-	outline: 2px solid var(--zzt-focus);
-	outline-offset: 2px;
+	outline: 2px solid #c54c70;
+	outline-offset: 3px;
+}
+
+.zenith-zoho-health-check__option-text {
+	display: block;
+	color: #252832;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.5;
 }
 
 .zenith-zoho-health-check__option-help {
+	display: block;
+	color: #707887;
+	font-size: 11px;
 	font-weight: 400;
-	font-size: 13px;
-	color: var(--zzt-slate);
+	line-height: 1.6;
 }
 
-.zenith-zoho-health-check__option:has(.zenith-zoho-health-check__option-input:checked) .zenith-zoho-health-check__option-help {
-	color: var(--zzt-slate);
+.zenith-zoho-health-check__option:has(.zenith-zoho-health-check__option-input:checked) .zenith-zoho-health-check__option-text {
+	color: #a72049;
 }
+
+/* Compact multi-select options */
+
+.zenith-zoho-health-check__options[data-layout="chips"] .zenith-zoho-health-check__option {
+	min-height: 58px;
+	justify-content: center;
+	padding: 13px 15px;
+}
+
+.zenith-zoho-health-check__options[data-layout="chips"] .zenith-zoho-health-check__option-text {
+	font-size: 12px;
+}
+
+/* Optional question detail textarea */
 
 .zenith-zoho-health-check__detail {
-	margin-top: 0.75rem;
+	margin-top: 22px;
 }
 
 .zenith-zoho-health-check__detail-label {
 	display: block;
-	margin-bottom: 0.4rem;
-	font-size: 13px;
-	font-weight: 600;
-	color: var(--zzt-ink);
+	margin-bottom: 8px;
+	color: #252832;
+	font-size: 12px;
+	font-weight: 700;
 }
 
 .zenith-zoho-health-check__textarea {
 	display: block;
 	width: 100%;
-	min-height: 88px;
-	padding: 0.75rem 0.9rem;
-	border: 1px solid var(--zzt-border);
-	border-radius: var(--zzt-radius-option);
-	background: var(--zzt-bg);
-	color: var(--zzt-ink);
-	font-family: var(--zzt-font-body);
-	font-size: 14px;
+	min-height: 90px;
+	border: 1px solid #e2ddd7;
+	border-radius: 8px;
+	background: #fcfbfa;
+	color: #252832;
+	padding: 12px 14px;
+	font-family: inherit;
+	font-size: 13px;
 	resize: vertical;
 }
 
 .zenith-zoho-health-check__textarea:focus {
+	border-color: #a72049;
 	outline: none;
-	border-color: var(--zzt-brand);
-	box-shadow: 0 0 0 3px rgba(167, 32, 73, 0.18);
-	background: #fff;
+	box-shadow: 0 0 0 3px rgba(167, 32, 73, 0.12);
 }
 
+/* Validation and question controls */
+
 .zenith-zoho-health-check__error {
-	margin: 0.5rem 0 0;
+	margin: 15px 0 0;
 	color: #b91c1c;
-	font-size: 13px;
+	font-size: 12px;
 	font-weight: 600;
-	text-align: center;
+}
+
+.zenith-zoho-health-check__question-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 18px;
+	margin-top: 32px;
+	border-top: 1px solid #eeeae6;
+	padding-top: 22px;
+}
+
+.zenith-zoho-health-check__text-button,
+.zenith-zoho-health-check__secondary-link {
+	border: 0;
+	background: transparent;
+	color: #777f8b;
+	padding: 7px 0;
+	font-family: inherit;
+	font-size: 12px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-decoration-color: #c7c2bc;
+	text-underline-offset: 4px;
+	cursor: pointer;
+}
+
+.zenith-zoho-health-check__text-button:hover,
+.zenith-zoho-health-check__secondary-link:hover {
+	color: #a72049;
+}
+
+/* Result and fallback states */
+
+.zenith-zoho-health-check__result-status {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	margin-bottom: 25px;
+}
+
+.zenith-zoho-health-check__result-status > span {
+	display: grid;
+	width: 38px;
+	height: 38px;
+	flex: 0 0 38px;
+	place-items: center;
+	border-radius: 50%;
+	background: #edf7f1;
+	color: #26724b;
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.zenith-zoho-health-check__result-status p {
+	margin: 0;
+	color: #26724b;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.13em;
+}
+
+.zenith-zoho-health-check__result-status--warning > span {
+	background: #fff5e8;
+	color: #a45d12;
+}
+
+.zenith-zoho-health-check__result-status--warning p {
+	color: #a45d12;
+}
+
+.zenith-zoho-health-check__level {
+	margin: 10px 0 0;
+	color: #17202d;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: clamp(30px, 4vw, 40px);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	line-height: 1.2;
+}
+
+.zenith-zoho-health-check__summary {
+	max-width: 620px;
+	margin: 15px 0 0;
+	color: #64748b;
+	font-size: 14px;
+	line-height: 1.8;
+}
+
+.zenith-zoho-health-check__result-section {
+	margin-top: 30px;
+}
+
+.zenith-zoho-health-check__section-title {
+	margin: 0 0 16px;
+	color: #17202d;
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
+	font-size: 18px;
+	font-weight: 600;
 }
 
 .zenith-zoho-health-check__dimensions {
-	margin: 1.5rem 0;
-	padding: 1.25rem 0;
-	border-top: 1px solid var(--zzt-border);
-	border-bottom: 1px solid var(--zzt-border);
+	margin: 0;
+	border-top: 1px solid #e8e2dc;
+	border-bottom: 1px solid #e8e2dc;
+	padding: 17px 0;
 }
 
 .zenith-zoho-health-check__dim-row {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
-	gap: 0.65rem 1rem;
+	grid-template-columns: minmax(105px, 0.8fr) minmax(90px, 1.4fr) minmax(95px, auto);
 	align-items: center;
-	margin-bottom: 0.85rem;
+	gap: 10px 15px;
+	margin-bottom: 14px;
 }
 
 .zenith-zoho-health-check__dim-row:last-child {
@@ -271,140 +617,270 @@
 }
 
 .zenith-zoho-health-check__dim-name {
-	font-family: var(--zzt-font-heading);
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--zzt-ink);
+	color: #252a34;
+	font-size: 11px;
+	font-weight: 700;
 }
 
 .zenith-zoho-health-check__dim-bar-track {
-	height: 10px;
-	border-radius: 999px;
-	background: var(--zzt-border);
+	height: 8px;
 	overflow: hidden;
+	border-radius: 99px;
+	background: #eeeae5;
 }
 
 .zenith-zoho-health-check__dim-bar-fill {
 	height: 100%;
-	border-radius: 999px;
-	background: var(--zzt-brand);
+	border-radius: inherit;
+	background: #a72049;
 }
 
 .zenith-zoho-health-check__dim-status {
-	font-size: 12px;
-	font-weight: 700;
-	color: var(--zzt-slate);
-	text-align: right;
-	min-width: 7.5rem;
-}
-
-.zenith-zoho-health-check__section-title {
-	margin: 0 0 0.85rem;
-	font-family: var(--zzt-font-heading);
-	font-size: 1.05rem;
+	min-width: 0;
+	color: #777f8b;
+	font-size: 10px;
 	font-weight: 600;
-	color: var(--zzt-ink);
-	text-align: center;
+	text-align: right;
 }
 
 .zenith-zoho-health-check__opportunity-list {
-	margin: 0 0 1.5rem;
+	display: grid;
+	gap: 10px;
+	margin: 0;
 	padding: 0;
 	list-style: none;
-	counter-reset: opp;
+	counter-reset: opportunity;
 }
 
 .zenith-zoho-health-check__opportunity-item {
-	counter-increment: opp;
 	position: relative;
-	padding: 0.85rem 0.85rem 0.85rem 3rem;
-	margin-bottom: 0.65rem;
-	border: 1px solid var(--zzt-border);
-	border-radius: var(--zzt-radius-option);
-	background: var(--zzt-bg);
+	margin: 0;
+	border: 1px solid #e5ded7;
+	border-radius: 10px;
+	background: #fbfaf8;
+	padding: 15px 16px 15px 48px;
+	counter-increment: opportunity;
 }
 
 .zenith-zoho-health-check__opportunity-item::before {
-	content: counter(opp, decimal-leading-zero);
 	position: absolute;
-	left: 0.85rem;
-	top: 0.85rem;
-	font-family: var(--zzt-font-heading);
-	font-weight: 700;
+	top: 15px;
+	left: 16px;
+	color: #a72049;
+	content: counter(opportunity, decimal-leading-zero);
+	font-family: var(--zzt-font-heading, "Jost", sans-serif);
 	font-size: 13px;
-	color: var(--zzt-brand);
+	font-weight: 700;
 }
 
 .zenith-zoho-health-check__opportunity-title {
-	margin: 0 0 0.25rem;
-	font-family: var(--zzt-font-heading);
-	font-size: 15px;
+	margin: 0 0 4px;
+	color: #252832;
+	font-size: 12px;
 	font-weight: 700;
-	color: var(--zzt-ink);
 }
 
 .zenith-zoho-health-check__opportunity-desc {
 	margin: 0;
-	font-size: 13px;
-	color: var(--zzt-slate);
+	color: #6d7480;
+	font-size: 11px;
+	line-height: 1.65;
 }
 
-.zenith-zoho-health-check__link-btn,
-.zenith-zoho-health-check__secondary-link {
-	appearance: none;
-	background: none;
-	border: 0;
-	padding: 0.5rem;
-	margin-top: 0.15rem;
-	font-family: var(--zzt-font-body);
-	font-size: 14px;
-	font-weight: 600;
-	color: var(--zzt-slate);
-	text-decoration: underline;
-	cursor: pointer;
-	text-align: center;
+/* Booking area inside the tool's result state */
+
+.zenith-zoho-health-check__next {
+	margin-top: 32px;
+	border-radius: 13px;
+	background: #f6f2ed;
+	padding: 23px;
 }
 
-.zenith-zoho-health-check__link-btn:hover,
-.zenith-zoho-health-check__secondary-link:hover {
-	color: var(--zzt-brand);
+.zenith-zoho-health-check__next .zenith-zoho-health-check__section-title {
+	margin-bottom: 8px;
 }
 
-.zenith-zoho-health-check__link-btn:focus-visible,
-.zenith-zoho-health-check__secondary-link:focus-visible,
-.zenith-zoho-health-check__textarea:focus-visible {
-	outline: 2px solid var(--zzt-focus);
-	outline-offset: 2px;
+.zenith-zoho-health-check__next-copy {
+	margin: 0;
+	color: #64748b;
+	font-size: 12px;
+	line-height: 1.7;
+}
+
+.zenith-zoho-health-check__result-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 13px 20px;
+	margin-top: 20px;
 }
 
 .zenith-zoho-health-check__disclaimer {
-	margin: 1.5rem 0 0;
-	text-align: center;
-	font-size: 12px;
-	color: var(--zzt-slate);
+	margin: 23px 0 0;
+	color: #8a8a8a;
+	font-size: 10px;
+	line-height: 1.7;
 }
 
-.zenith-zoho-health-check.is-loading .zenith-zoho-health-check__shell {
-	opacity: 0.72;
+.zenith-zoho-health-check.is-loading .zenith-zoho-health-check__workspace {
+	opacity: 0.65;
 	pointer-events: none;
 }
 
-@media (max-width: 640px) {
-	.zenith-zoho-health-check {
-		margin-bottom: 1.75rem;
+/* Tablet */
+
+@media (max-width: 850px) {
+	.zenith-zoho-health-check__assessment-card {
+		grid-template-columns: 230px minmax(0, 1fr);
 	}
 
-	.zenith-zoho-health-check__actions {
-		justify-content: stretch;
+	.zenith-zoho-health-check__sidebar {
+		padding: 30px 22px 24px;
+	}
+
+	.zenith-zoho-health-check__workspace {
+		padding: 36px 30px;
+	}
+
+	.zenith-zoho-health-check__intro-features {
+		grid-template-columns: 1fr;
+	}
+
+	.zenith-zoho-health-check__dim-row {
+		grid-template-columns: minmax(90px, 0.8fr) minmax(70px, 1fr);
+	}
+
+	.zenith-zoho-health-check__dim-status {
+		grid-column: 1 / -1;
+		text-align: left;
+	}
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+	.zenith-zoho-health-check {
+		width: min(calc(100% - 24px), 520px);
+		margin: 1.25rem auto;
+	}
+
+	.zenith-zoho-health-check__assessment-card {
+		grid-template-columns: 1fr;
+		border-radius: 15px;
+	}
+
+	.zenith-zoho-health-check__sidebar {
+		padding: 25px 23px;
+	}
+
+	.zenith-zoho-health-check__sidebar h2 {
+		margin-top: 18px;
+		font-size: 21px;
+	}
+
+	.zenith-zoho-health-check__sidebar-label {
+		margin-top: 23px;
+	}
+
+	.zenith-zoho-health-check__area-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px 10px;
+	}
+
+	.zenith-zoho-health-check__area-list li {
+		gap: 7px;
+		font-size: 10px;
+	}
+
+	.zenith-zoho-health-check__area-list li span {
+		width: 24px;
+		height: 24px;
+		flex-basis: 24px;
+		font-size: 8px;
+	}
+
+	.zenith-zoho-health-check__sidebar-note {
+		margin-top: 20px;
+		padding-top: 13px;
+	}
+
+	.zenith-zoho-health-check__workspace {
+		min-height: 0;
+		padding: 30px 21px;
+	}
+
+	.zenith-zoho-health-check__heading {
+		font-size: 29px;
+	}
+
+	.zenith-zoho-health-check__intro-features {
+		grid-template-columns: 1fr;
+		margin-top: 21px;
+	}
+
+	.zenith-zoho-health-check__begin-button {
+		width: 100%;
+	}
+
+	.zenith-zoho-health-check__options {
+		grid-template-columns: 1fr;
+		gap: 9px;
+		margin-top: 20px;
+	}
+
+	.zenith-zoho-health-check__option {
+		min-height: 75px;
+		padding: 14px;
+	}
+
+	.zenith-zoho-health-check__options[data-layout="chips"] .zenith-zoho-health-check__option {
+		min-height: 50px;
+	}
+
+	.zenith-zoho-health-check__question-actions {
+		align-items: stretch;
+	}
+
+	.zenith-zoho-health-check__question-actions .zenith-zoho-tool__btn {
+		min-width: 135px;
 	}
 
 	.zenith-zoho-health-check__dim-row {
 		grid-template-columns: 1fr;
-		gap: 0.35rem;
+		gap: 6px;
 	}
 
 	.zenith-zoho-health-check__dim-status {
+		grid-column: auto;
 		text-align: left;
-		min-width: 0;
+	}
+
+	.zenith-zoho-health-check__next {
+		padding: 18px;
+	}
+
+	.zenith-zoho-health-check__result-actions {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.zenith-zoho-health-check__result-actions .zenith-zoho-tool__btn {
+		width: 100%;
+	}
+
+	.zenith-zoho-health-check__result-actions .zenith-zoho-health-check__secondary-link,
+	.zenith-zoho-health-check__result-actions .zenith-zoho-health-check__text-button {
+		align-self: center;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.zenith-zoho-health-check *,
+	.zenith-zoho-health-check *::before,
+	.zenith-zoho-health-check *::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 	}
 }

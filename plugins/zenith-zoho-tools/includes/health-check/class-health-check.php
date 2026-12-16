@@ -114,88 +114,229 @@ class Zenith_Zoho_Health_Check {
 	 * @return string
 	 */
 	public function render_shortcode() {
-		if ( ! $this->plugin->is_tool_enabled( 'health_check' ) ) {
-			return '';
-		}
+	if ( ! $this->plugin->is_tool_enabled( 'health_check' ) ) {
+		return '';
+	}
 
-		$this->enqueue_assets();
-		$booking = $this->plugin->get_booking_url();
-		$plans   = $this->plugin->get_consultancy_plans_url();
+	$this->enqueue_assets();
 
-		ob_start();
-		?>
-		<section class="zenith-zoho-health-check zenith-zoho-tool" id="zenith-zoho-health-check" aria-labelledby="zenith-zoho-health-heading" data-state="intro">
-			<div class="zenith-zoho-health-check__shell zenith-zoho-tool__shell">
+	$booking = $this->plugin->get_booking_url();
+	$plans   = $this->plugin->get_consultancy_plans_url();
 
-				<div class="zenith-zoho-health-check__panel" data-panel="intro">
-					<p class="zenith-zoho-health-check__eyebrow"><?php echo esc_html__( 'Zoho Health Check', 'zenith-zoho-tools' ); ?></p>
-					<h2 class="zenith-zoho-health-check__heading" id="zenith-zoho-health-heading">
-						<?php echo esc_html__( 'How healthy is your Zoho setup?', 'zenith-zoho-tools' ); ?>
-					</h2>
-					<p class="zenith-zoho-health-check__intro">
-						<?php echo esc_html__( 'Answer a few questions about your current Zoho environment and get an instant assessment of:', 'zenith-zoho-tools' ); ?>
+	ob_start();
+	?>
+	<section
+		class="zenith-zoho-health-check zenith-zoho-tool"
+		id="zenith-zoho-health-check"
+		aria-label="<?php echo esc_attr__( 'Zoho Health Check assessment', 'zenith-zoho-tools' ); ?>"
+		data-state="intro"
+	>
+		<div class="zenith-zoho-health-check__assessment-card">
+
+			<!-- Dark assessment sidebar -->
+			<aside class="zenith-zoho-health-check__sidebar">
+				<div class="zenith-zoho-health-check__sidebar-content">
+					<span class="zenith-zoho-health-check__sidebar-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<path d="M3 3v18h18" />
+							<path d="M18 17V9" />
+							<path d="M13 17V5" />
+							<path d="M8 17v-3" />
+						</svg>
+					</span>
+
+					<h2><?php echo esc_html__( 'Zoho Health Check', 'zenith-zoho-tools' ); ?></h2>
+
+					<p>
+						<?php echo esc_html__( 'A quick review across the systems and processes that shape your team’s performance.', 'zenith-zoho-tools' ); ?>
 					</p>
-					<ul class="zenith-zoho-health-check__pillars">
-						<li><?php echo esc_html__( 'Configuration', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'Automation', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'Data quality', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'Integrations', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'Reporting', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'User adoption', 'zenith-zoho-tools' ); ?></li>
-						<li><?php echo esc_html__( 'Scalability', 'zenith-zoho-tools' ); ?></li>
-					</ul>
-					<p class="zenith-zoho-health-check__note">
-						<?php echo esc_html__( 'This assessment takes about 60 seconds and gives you practical areas to review. It is an indicative assessment, not a technical audit.', 'zenith-zoho-tools' ); ?>
+
+					<p class="zenith-zoho-health-check__sidebar-label">
+						<?php echo esc_html__( 'AREAS WE REVIEW', 'zenith-zoho-tools' ); ?>
 					</p>
-					<div class="zenith-zoho-health-check__actions zenith-zoho-health-check__actions--center">
-						<button type="button" class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="start">
-							<?php echo esc_html__( 'Start Health Check →', 'zenith-zoho-tools' ); ?>
-						</button>
-					</div>
+
+					<ol class="zenith-zoho-health-check__area-list">
+						<li><span>01</span><?php echo esc_html__( 'Configuration', 'zenith-zoho-tools' ); ?></li>
+						<li><span>02</span><?php echo esc_html__( 'Automation', 'zenith-zoho-tools' ); ?></li>
+						<li><span>03</span><?php echo esc_html__( 'Data quality', 'zenith-zoho-tools' ); ?></li>
+						<li><span>04</span><?php echo esc_html__( 'Integrations', 'zenith-zoho-tools' ); ?></li>
+						<li><span>05</span><?php echo esc_html__( 'Reporting', 'zenith-zoho-tools' ); ?></li>
+						<li><span>06</span><?php echo esc_html__( 'User adoption', 'zenith-zoho-tools' ); ?></li>
+						<li><span>07</span><?php echo esc_html__( 'Scalability', 'zenith-zoho-tools' ); ?></li>
+					</ol>
 				</div>
 
+				<p class="zenith-zoho-health-check__sidebar-note">
+					<?php echo esc_html__( 'An indicative assessment to help identify areas worth reviewing.', 'zenith-zoho-tools' ); ?>
+				</p>
+			</aside>
+
+			<!-- Interactive assessment workspace -->
+			<div class="zenith-zoho-health-check__workspace">
+
+				<!-- Intro -->
+				<div class="zenith-zoho-health-check__panel" data-panel="intro">
+					<p class="zenith-zoho-health-check__eyebrow">
+						<?php echo esc_html__( 'START HERE', 'zenith-zoho-tools' ); ?>
+					</p>
+
+					<h2
+						class="zenith-zoho-health-check__heading"
+						id="zenith-zoho-health-heading"
+					>
+						<?php echo esc_html__( 'How healthy is your Zoho setup?', 'zenith-zoho-tools' ); ?>
+					</h2>
+
+					<p class="zenith-zoho-health-check__intro">
+						<?php echo esc_html__( 'This assessment looks at the foundations of your Zoho environment and highlights practical areas for improvement.', 'zenith-zoho-tools' ); ?>
+					</p>
+
+					<div class="zenith-zoho-health-check__intro-features">
+						<div class="zenith-zoho-health-check__intro-feature">
+							<span aria-hidden="true">◈</span>
+							<div>
+								<strong><?php echo esc_html__( 'No sign-up required', 'zenith-zoho-tools' ); ?></strong>
+								<small><?php echo esc_html__( 'No contact form to complete', 'zenith-zoho-tools' ); ?></small>
+							</div>
+						</div>
+
+						<div class="zenith-zoho-health-check__intro-feature">
+							<span aria-hidden="true">✦</span>
+							<div>
+								<strong><?php echo esc_html__( 'Practical guidance', 'zenith-zoho-tools' ); ?></strong>
+								<small><?php echo esc_html__( 'Clear areas to focus on next', 'zenith-zoho-tools' ); ?></small>
+							</div>
+						</div>
+					</div>
+
+					<button
+						type="button"
+						class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary zenith-zoho-health-check__begin-button"
+						data-action="start"
+					>
+						<?php echo esc_html__( 'Begin assessment', 'zenith-zoho-tools' ); ?>
+						<span aria-hidden="true">→</span>
+					</button>
+
+					<p class="zenith-zoho-health-check__time-note">
+						<?php echo esc_html__( 'Takes approximately 60 seconds', 'zenith-zoho-tools' ); ?>
+					</p>
+				</div>
+
+				<!-- Questions -->
 				<div class="zenith-zoho-health-check__panel" data-panel="questions" hidden>
-					<div class="zenith-zoho-health-check__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress>
+					<div
+						class="zenith-zoho-health-check__progress"
+						role="progressbar"
+						aria-valuemin="0"
+						aria-valuemax="100"
+						aria-valuenow="0"
+						data-progress
+					>
+						<div class="zenith-zoho-health-check__progress-heading">
+							<p class="zenith-zoho-health-check__progress-kicker">
+								<?php echo esc_html__( 'YOUR ASSESSMENT', 'zenith-zoho-tools' ); ?>
+							</p>
+							<p class="zenith-zoho-health-check__step" data-step-label></p>
+						</div>
+
 						<div class="zenith-zoho-health-check__progress-track">
 							<div class="zenith-zoho-health-check__progress-bar" data-progress-bar></div>
 						</div>
-						<p class="zenith-zoho-health-check__step" data-step-label></p>
 					</div>
+
 					<div class="zenith-zoho-health-check__questions" data-questions></div>
-					<p class="zenith-zoho-health-check__error" data-error-for="questions" hidden role="alert"></p>
-					<div class="zenith-zoho-health-check__actions">
-						<button type="button" class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="continue">
-							<?php echo esc_html__( 'Continue →', 'zenith-zoho-tools' ); ?>
+
+					<p
+						class="zenith-zoho-health-check__error"
+						data-error-for="questions"
+						hidden
+						role="alert"
+					></p>
+
+					<div class="zenith-zoho-health-check__question-actions">
+						<button
+							type="button"
+							class="zenith-zoho-health-check__text-button"
+							data-action="restart"
+						>
+							<?php echo esc_html__( 'Start over', 'zenith-zoho-tools' ); ?>
+						</button>
+
+						<button
+							type="button"
+							class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+							data-action="continue"
+						>
+							<?php echo esc_html__( 'Continue', 'zenith-zoho-tools' ); ?>
+							<span aria-hidden="true">→</span>
 						</button>
 					</div>
 				</div>
 
+				<!-- Results -->
 				<div class="zenith-zoho-health-check__panel" data-panel="result" hidden aria-live="polite">
-					<p class="zenith-zoho-health-check__eyebrow"><?php echo esc_html__( 'Your Zoho Health Check', 'zenith-zoho-tools' ); ?></p>
+					<div class="zenith-zoho-health-check__result-status">
+						<span aria-hidden="true">✓</span>
+						<p><?php echo esc_html__( 'ASSESSMENT COMPLETE', 'zenith-zoho-tools' ); ?></p>
+					</div>
+
+					<p class="zenith-zoho-health-check__eyebrow">
+						<?php echo esc_html__( 'YOUR ZOHO HEALTH CHECK', 'zenith-zoho-tools' ); ?>
+					</p>
+
 					<h2 class="zenith-zoho-health-check__level" data-result-level></h2>
+
 					<p class="zenith-zoho-health-check__summary" data-result-summary></p>
 
-					<div class="zenith-zoho-health-check__dimensions" data-result-dimensions></div>
+					<div class="zenith-zoho-health-check__result-section">
+						<h3 class="zenith-zoho-health-check__section-title">
+							<?php echo esc_html__( 'Your Zoho health by area', 'zenith-zoho-tools' ); ?>
+						</h3>
+						<div class="zenith-zoho-health-check__dimensions" data-result-dimensions></div>
+					</div>
 
-					<div class="zenith-zoho-health-check__opportunities">
-						<h3 class="zenith-zoho-health-check__section-title"><?php echo esc_html__( 'Your top opportunities', 'zenith-zoho-tools' ); ?></h3>
+					<div class="zenith-zoho-health-check__result-section">
+						<h3 class="zenith-zoho-health-check__section-title">
+							<?php echo esc_html__( 'Your top opportunities', 'zenith-zoho-tools' ); ?>
+						</h3>
 						<ol class="zenith-zoho-health-check__opportunity-list" data-result-opportunities></ol>
 					</div>
 
 					<div class="zenith-zoho-health-check__next">
-						<h3 class="zenith-zoho-health-check__section-title"><?php echo esc_html__( 'Want to improve your Zoho setup?', 'zenith-zoho-tools' ); ?></h3>
+						<h3 class="zenith-zoho-health-check__section-title">
+							<?php echo esc_html__( 'Want to improve your Zoho setup?', 'zenith-zoho-tools' ); ?>
+						</h3>
+
 						<p class="zenith-zoho-health-check__next-copy">
 							<?php echo esc_html__( 'Our Zoho consultants can review the areas identified in your assessment and recommend practical next steps.', 'zenith-zoho-tools' ); ?>
 						</p>
-						<div class="zenith-zoho-health-check__actions zenith-zoho-health-check__actions--center">
-							<a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo esc_html__( 'Book a Zoho Consultation →', 'zenith-zoho-tools' ); ?>
+
+						<div class="zenith-zoho-health-check__result-actions">
+							<a
+								class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+								data-action="book"
+								href="<?php echo esc_url( $booking ); ?>"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<?php echo esc_html__( 'Book a Zoho Consultation', 'zenith-zoho-tools' ); ?>
+								<span aria-hidden="true">→</span>
 							</a>
-							<a class="zenith-zoho-health-check__secondary-link" href="<?php echo esc_url( $plans ); ?>">
+
+							<a
+								class="zenith-zoho-health-check__secondary-link"
+								href="<?php echo esc_url( $plans ); ?>"
+							>
 								<?php echo esc_html__( 'View Consultancy Plans', 'zenith-zoho-tools' ); ?>
 							</a>
-							<button type="button" class="zenith-zoho-health-check__link-btn" data-action="restart">
-								<?php echo esc_html__( 'Start Over', 'zenith-zoho-tools' ); ?>
+
+							<button
+								type="button"
+								class="zenith-zoho-health-check__text-button"
+								data-action="restart"
+							>
+								<?php echo esc_html__( 'Run again', 'zenith-zoho-tools' ); ?>
 							</button>
 						</div>
 					</div>
@@ -203,22 +344,48 @@ class Zenith_Zoho_Health_Check {
 					<p class="zenith-zoho-health-check__disclaimer" data-result-disclaimer></p>
 				</div>
 
+				<!-- Fallback -->
 				<div class="zenith-zoho-health-check__panel" data-panel="fallback" hidden>
+					<div class="zenith-zoho-health-check__result-status zenith-zoho-health-check__result-status--warning">
+						<span aria-hidden="true">!</span>
+						<p><?php echo esc_html__( 'ASSESSMENT UNAVAILABLE', 'zenith-zoho-tools' ); ?></p>
+					</div>
+
+					<h2 class="zenith-zoho-health-check__heading">
+						<?php echo esc_html__( 'We couldn’t complete your assessment.', 'zenith-zoho-tools' ); ?>
+					</h2>
+
 					<p class="zenith-zoho-health-check__summary" data-fallback-message></p>
-					<div class="zenith-zoho-health-check__actions zenith-zoho-health-check__actions--center">
-						<a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book-fallback" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html__( 'Book a Zoho Consultation →', 'zenith-zoho-tools' ); ?>
+
+					<div class="zenith-zoho-health-check__result-actions">
+						<a
+							class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+							data-action="book-fallback"
+							href="<?php echo esc_url( $booking ); ?>"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<?php echo esc_html__( 'Book a Zoho Consultation', 'zenith-zoho-tools' ); ?>
+							<span aria-hidden="true">→</span>
 						</a>
-						<button type="button" class="zenith-zoho-health-check__link-btn" data-action="restart">
-							<?php echo esc_html__( 'Start Over', 'zenith-zoho-tools' ); ?>
+
+						<button
+							type="button"
+							class="zenith-zoho-health-check__text-button"
+							data-action="restart"
+						>
+							<?php echo esc_html__( 'Try again', 'zenith-zoho-tools' ); ?>
 						</button>
 					</div>
 				</div>
+
 			</div>
-		</section>
-		<?php
-		return ob_get_clean();
-	}
+		</div>
+	</section>
+	<?php
+
+	return ob_get_clean();
+}
 
 	/**
 	 * Run health check analysis.
