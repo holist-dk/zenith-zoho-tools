@@ -225,6 +225,9 @@ class Zenith_Zoho_Automation_Finder {
 						<!-- Initial description -->
 						<div class="zenith-zoho-automation-finder__panel" data-panel="describe">
 
+						<p class="zenith-zoho-automation-finder__eyebrow">
+    <?php echo esc_html__( 'Zoho Automation Opportunity Finder', 'zenith-zoho-tools' ); ?>
+</p>
 
 							<h2 class="zenith-zoho-automation-finder__heading"
 								id="zenith-zoho-automation-heading">
@@ -288,13 +291,17 @@ class Zenith_Zoho_Automation_Finder {
 									</ul>
 								</div>
 
-								<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--end">
-									<button type="submit"
-										class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
-										data-action="find">
-										<?php echo esc_html__( 'Find Automation Opportunities', 'zenith-zoho-tools' ); ?>
-									</button>
-								</div>
+								<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--left">
+    <button type="submit"
+        class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+        data-action="find">
+        <?php echo esc_html__( 'Find Automation Opportunities', 'zenith-zoho-tools' ); ?>
+    </button>
+
+    <p class="zenith-zoho-automation-finder__time-note">
+        <?php echo esc_html__( 'Takes approximately 60 seconds', 'zenith-zoho-tools' ); ?>
+    </p>
+</div>
 
 							</form>
 						</div>
