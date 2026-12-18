@@ -87,9 +87,9 @@ class Zenith_Zoho_Health_Check {
 				'questions'            => $questions,
 				'questionCatalog'      => $analyzer->question_catalog(),
 				'i18n'                 => array(
-					'start'            => __( 'Start Health Check →', 'zenith-zoho-tools' ),
-					'continue'         => __( 'Continue →', 'zenith-zoho-tools' ),
-					'book'             => __( 'Book a Zoho Consultation →', 'zenith-zoho-tools' ),
+					'start'            => __( 'Start Health Check', 'zenith-zoho-tools' ),
+					'continue'         => __( 'Continue', 'zenith-zoho-tools' ),
+					'book'             => __( 'Book a Zoho Consultation', 'zenith-zoho-tools' ),
 					'startOver'        => __( 'Start Over', 'zenith-zoho-tools' ),
 					'runAgain'         => __( 'Run Again', 'zenith-zoho-tools' ),
 					'viewPlans'        => __( 'View Consultancy Plans', 'zenith-zoho-tools' ),
@@ -134,9 +134,9 @@ class Zenith_Zoho_Health_Check {
 		<div class="zenith-zoho-health-check__assessment-card">
 
 			<!-- Dark assessment sidebar -->
-			<aside class="zenith-zoho-health-check__sidebar">
-				<div class="zenith-zoho-health-check__sidebar-content">
-					<span class="zenith-zoho-health-check__sidebar-icon" aria-hidden="true">
+			<aside class="zenith-zoho-tool__sidebar zenith-zoho-health-check__sidebar">
+				<div class="zenith-zoho-tool__sidebar-content zenith-zoho-health-check__sidebar-content">
+					<span class="zenith-zoho-tool__sidebar-icon zenith-zoho-health-check__sidebar-icon" aria-hidden="true">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 							<path d="M3 3v18h18" />
 							<path d="M18 17V9" />
@@ -147,28 +147,92 @@ class Zenith_Zoho_Health_Check {
 
 					<h2><?php echo esc_html__( 'Zoho Health Check', 'zenith-zoho-tools' ); ?></h2>
 
-					<p>
+					<p class="zenith-zoho-tool__sidebar-description">
 						<?php echo esc_html__( 'A quick review across the systems and processes that shape your team’s performance.', 'zenith-zoho-tools' ); ?>
 					</p>
 
-					<p class="zenith-zoho-health-check__sidebar-label">
-						<?php echo esc_html__( 'AREAS WE REVIEW', 'zenith-zoho-tools' ); ?>
-					</p>
+					<p class="zenith-zoho-tool__journey-kicker zenith-zoho-health-check__journey-kicker">
+    <?php echo esc_html__( 'YOUR HEALTH CHECK JOURNEY', 'zenith-zoho-tools' ); ?>
+</p>
 
-					<ol class="zenith-zoho-health-check__area-list">
-						<li><span>01</span><?php echo esc_html__( 'Configuration', 'zenith-zoho-tools' ); ?></li>
-						<li><span>02</span><?php echo esc_html__( 'Automation', 'zenith-zoho-tools' ); ?></li>
-						<li><span>03</span><?php echo esc_html__( 'Data quality', 'zenith-zoho-tools' ); ?></li>
-						<li><span>04</span><?php echo esc_html__( 'Integrations', 'zenith-zoho-tools' ); ?></li>
-						<li><span>05</span><?php echo esc_html__( 'Reporting', 'zenith-zoho-tools' ); ?></li>
-						<li><span>06</span><?php echo esc_html__( 'User adoption', 'zenith-zoho-tools' ); ?></li>
-						<li><span>07</span><?php echo esc_html__( 'Scalability', 'zenith-zoho-tools' ); ?></li>
-					</ol>
+					<ol class="zenith-zoho-tool__journey-list zenith-zoho-health-check__area-list">
+    <li data-journey-step="0">
+        <span data-journey-number>1</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Configuration</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress"
+     data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="1">
+        <span data-journey-number>2</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Automation</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="2">
+        <span data-journey-number>3</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Data quality</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="3">
+        <span data-journey-number>4</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Integrations</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="4">
+        <span data-journey-number>5</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Reporting</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="5">
+        <span data-journey-number>6</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>User adoption</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+
+    <li data-journey-step="6">
+        <span data-journey-number>7</span>
+        <div class="zenith-zoho-health-check__area-content">
+            <strong>Scalability</strong>
+            <div class="zenith-zoho-tool__journey-progress zenith-zoho-health-check__journey-progress" data-journey-progress hidden>
+                <i data-journey-progress-fill></i>
+            </div>
+        </div>
+    </li>
+</ol>
 				</div>
 
-				<p class="zenith-zoho-health-check__sidebar-note">
-					<?php echo esc_html__( 'An indicative assessment to help identify areas worth reviewing.', 'zenith-zoho-tools' ); ?>
-				</p>
+				<p class="zenith-zoho-tool__sidebar-note zenith-zoho-health-check__privacy-note">
+                    <?php echo esc_html__( 'Keep passwords, API keys, access tokens and other credentials out of this assessment.', 'zenith-zoho-tools' ); ?>
+                </p>
+
 			</aside>
 
 			<!-- Interactive assessment workspace -->
@@ -215,7 +279,6 @@ class Zenith_Zoho_Health_Check {
 						data-action="start"
 					>
 						<?php echo esc_html__( 'Begin assessment', 'zenith-zoho-tools' ); ?>
-						<span aria-hidden="true">→</span>
 					</button>
 
 					<p class="zenith-zoho-health-check__time-note">
@@ -255,94 +318,123 @@ class Zenith_Zoho_Health_Check {
 					></p>
 
 					<div class="zenith-zoho-health-check__question-actions">
-						<button
-							type="button"
-							class="zenith-zoho-health-check__text-button"
-							data-action="restart"
-						>
-							<?php echo esc_html__( 'Start over', 'zenith-zoho-tools' ); ?>
-						</button>
 
-						<button
-							type="button"
-							class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
-							data-action="continue"
-						>
-							<?php echo esc_html__( 'Continue', 'zenith-zoho-tools' ); ?>
-							<span aria-hidden="true">→</span>
-						</button>
-					</div>
+    <div class="zenith-zoho-health-check__question-nav">
+        <button
+            type="button"
+            class="zenith-zoho-health-check__text-button"
+            data-action="back"
+        >
+            <?php echo esc_html__( 'Back', 'zenith-zoho-tools' ); ?>
+        </button>
+
+        <button
+            type="button"
+            class="zenith-zoho-health-check__text-button"
+            data-action="skip"
+        >
+            <?php echo esc_html__( 'Skip', 'zenith-zoho-tools' ); ?>
+        </button>
+    </div>
+
+    <button
+        type="button"
+        class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+        data-action="continue"
+    >
+        <?php echo esc_html__( 'Continue', 'zenith-zoho-tools' ); ?>
+    </button>
+
+</div>
 				</div>
 
 				<!-- Results -->
-				<div class="zenith-zoho-health-check__panel" data-panel="result" hidden aria-live="polite">
-					<div class="zenith-zoho-health-check__result-status">
-						<span aria-hidden="true">✓</span>
-						<p><?php echo esc_html__( 'ASSESSMENT COMPLETE', 'zenith-zoho-tools' ); ?></p>
-					</div>
+<div
+	class="zenith-zoho-health-check__panel"
+	data-panel="result"
+	hidden
+	aria-live="polite"
+>
+	<!-- Assessment complete indicator -->
+	<div class="zenith-zoho-health-check__result-status">
+		<span aria-hidden="true">✓</span>
+		<p><?php echo esc_html__( 'ASSESSMENT COMPLETE', 'zenith-zoho-tools' ); ?></p>
+	</div>
 
-					<p class="zenith-zoho-health-check__eyebrow">
-						<?php echo esc_html__( 'YOUR ZOHO HEALTH CHECK', 'zenith-zoho-tools' ); ?>
-					</p>
+	<!-- Result heading -->
+	<h2
+		class="zenith-zoho-health-check__result-heading"
+		data-result-heading
+	>
+		<?php echo esc_html__( 'Your setup has a solid base — with room to perform better.', 'zenith-zoho-tools' ); ?>
+	</h2>
 
-					<h2 class="zenith-zoho-health-check__level" data-result-level></h2>
+	<!-- Personalized summary -->
+	<p
+		class="zenith-zoho-health-check__result-intro"
+		data-result-focus
+	>
+		<?php echo esc_html__( 'Based on your answers, focus first on automation consistency, data quality, and team adoption. A structured review could uncover several quick wins.', 'zenith-zoho-tools' ); ?>
+	</p>
 
-					<p class="zenith-zoho-health-check__summary" data-result-summary></p>
+	<!-- Seven health dimensions -->
+	<div class="zenith-zoho-health-check__result-section">
+		<h3 class="zenith-zoho-health-check__section-title">
+			<?php echo esc_html__( 'Your Zoho health by area', 'zenith-zoho-tools' ); ?>
+		</h3>
 
-					<div class="zenith-zoho-health-check__result-section">
-						<h3 class="zenith-zoho-health-check__section-title">
-							<?php echo esc_html__( 'Your Zoho health by area', 'zenith-zoho-tools' ); ?>
-						</h3>
-						<div class="zenith-zoho-health-check__dimensions" data-result-dimensions></div>
-					</div>
+		<div
+			class="zenith-zoho-health-check__dimensions"
+			data-result-dimensions
+		></div>
+	</div>
 
-					<div class="zenith-zoho-health-check__result-section">
-						<h3 class="zenith-zoho-health-check__section-title">
-							<?php echo esc_html__( 'Your top opportunities', 'zenith-zoho-tools' ); ?>
-						</h3>
-						<ol class="zenith-zoho-health-check__opportunity-list" data-result-opportunities></ol>
-					</div>
+	<!-- Top three opportunities -->
+	<div
+		class="zenith-zoho-health-check__opportunity-grid"
+		data-result-opportunities
+		aria-label="<?php echo esc_attr__( 'Your priority areas', 'zenith-zoho-tools' ); ?>"
+	></div>
 
-					<div class="zenith-zoho-health-check__next">
-						<h3 class="zenith-zoho-health-check__section-title">
-							<?php echo esc_html__( 'Want to improve your Zoho setup?', 'zenith-zoho-tools' ); ?>
-						</h3>
+<!-- Consultation reference -->
+<div class="zenith-consultation" data-consultation-mount></div>
 
-						<p class="zenith-zoho-health-check__next-copy">
-							<?php echo esc_html__( 'Our Zoho consultants can review the areas identified in your assessment and recommend practical next steps.', 'zenith-zoho-tools' ); ?>
-						</p>
+<!-- Final result actions -->
+<div class="zenith-zoho-health-check__result-cta-actions">
 
-						<div class="zenith-zoho-health-check__result-actions">
-							<a
-								class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
-								data-action="book"
-								href="<?php echo esc_url( $booking ); ?>"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<?php echo esc_html__( 'Book a Zoho Consultation', 'zenith-zoho-tools' ); ?>
-								<span aria-hidden="true">→</span>
-							</a>
+    <a
+        class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+        data-action="book"
+        href="<?php echo esc_url( $booking ); ?>"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        <?php echo esc_html__( 'Talk to a Zoho expert', 'zenith-zoho-tools' ); ?>
+    </a>
 
-							<a
-								class="zenith-zoho-health-check__secondary-link"
-								href="<?php echo esc_url( $plans ); ?>"
-							>
-								<?php echo esc_html__( 'View Consultancy Plans', 'zenith-zoho-tools' ); ?>
-							</a>
+    <button
+        type="button"
+        class="zenith-zoho-health-check__result-secondary"
+        data-action="restart"
+    >
+        <?php echo esc_html__( 'Retake check', 'zenith-zoho-tools' ); ?>
+    </button>
 
-							<button
-								type="button"
-								class="zenith-zoho-health-check__text-button"
-								data-action="restart"
-							>
-								<?php echo esc_html__( 'Run again', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
-					</div>
+    <a
+        class="zenith-zoho-health-check__result-consultancy"
+        href="<?php echo esc_url( $plans ); ?>"
+    >
+        <?php echo esc_html__( 'View Consultancy Plans', 'zenith-zoho-tools' ); ?>
+    </a>
 
-					<p class="zenith-zoho-health-check__disclaimer" data-result-disclaimer></p>
-				</div>
+</div>
+
+	<p
+		class="zenith-zoho-health-check__disclaimer"
+		data-result-disclaimer
+		hidden
+	></p>
+</div>
 
 				<!-- Fallback -->
 				<div class="zenith-zoho-health-check__panel" data-panel="fallback" hidden>
@@ -366,7 +458,6 @@ class Zenith_Zoho_Health_Check {
 							rel="noopener noreferrer"
 						>
 							<?php echo esc_html__( 'Book a Zoho Consultation', 'zenith-zoho-tools' ); ?>
-							<span aria-hidden="true">→</span>
 						</a>
 
 						<button

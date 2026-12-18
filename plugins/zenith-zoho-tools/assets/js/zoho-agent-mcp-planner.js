@@ -19,6 +19,7 @@
 		otherText: '',
 		questions: [],
 		index: 0,
+		questionHasRendered: false,
 		result: null,
 		notice: '',
 		lastPhase: 'analyze'
@@ -35,22 +36,142 @@
 	var form = root.querySelector('.zenith-zoho-agent-mcp-planner__form');
 	var descriptionInput = root.querySelector('#zenith-zoho-agent-mcp-description');
 	var questionsMount = root.querySelector('[data-questions]');
+	var assessmentProgress = root.querySelector('[data-progress]');
+	var assessmentStepLabel = root.querySelector('[data-step-label]');
+	var assessmentProgressBar = root.querySelector('[data-progress-bar]');
 	var continueBtn = root.querySelector('[data-action="continue"]');
 	var loadingDetail = root.querySelector('[data-loading-detail]');
 	var noticeEl = root.querySelector('[data-notice]');
 	var resultMount = root.querySelector('[data-result]');
 	var loadingTimer = null;
 
+	function updateAssessmentProgress(visible) {
+    if (!assessmentProgress || !assessmentStepLabel || !assessmentProgressBar) {
+        return;
+    }
+
+    visible = visible || visibleQuestions();
+
+    var total = visible.length;
+
+    if (!total) {
+        assessmentProgress.setAttribute('aria-valuenow', '0');
+        assessmentStepLabel.textContent = '';
+        assessmentProgressBar.style.width = '0%';
+        return;
+    }
+
+    var current = state.index + 1;
+    var percentage = Math.round((current / total) * 100);
+
+    assessmentProgress.setAttribute(
+        'aria-valuenow',
+        String(percentage)
+    );
+
+    assessmentStepLabel.textContent = text(
+        'progress',
+        'Question %1$s of %2$s'
+    )
+        .replace('%1$s', String(current))
+        .replace('%2$s', String(total));
+
+    assessmentProgressBar.style.width = percentage + '%';
+}
+
+	function journeyStepForQuestion(question) {
+    var stages = {
+        systems: 0,
+        access: 1,
+        sensitive_actions: 1,
+        confirmation: 1,
+        environment: 2,
+        users: 2,
+        authentication: 2,
+        secrets: 2,
+        scope: 2
+    };
+
+    if (!question || !question.id) {
+        return 0;
+    }
+
+    return Object.prototype.hasOwnProperty.call(stages, question.id)
+        ? stages[question.id]
+        : 0;
+}
+
+function updateJourney(activeStep, allComplete, currentQuestion) {
+    var questions = visibleQuestions();
+    var steps = root.querySelectorAll('[data-journey-step]');
+
+    steps.forEach(function (item) {
+        var index = parseInt(item.getAttribute('data-journey-step'), 10);
+
+        if (isNaN(index)) {
+            return;
+        }
+
+        var stageQuestions = questions.filter(function (question) {
+            return journeyStepForQuestion(question) === index;
+        });
+
+        var complete = Boolean(allComplete) || index < activeStep;
+        var active = !allComplete && index === activeStep;
+
+        var number = item.querySelector('[data-journey-number]');
+        var progressTrack = item.querySelector('[data-journey-progress]');
+        var progressFill = item.querySelector('[data-journey-progress-fill]');
+
+        var percentage = 0;
+
+        if (complete) {
+            percentage = 100;
+        } else if (active && currentQuestion && stageQuestions.length) {
+            var cardIndex = stageQuestions.findIndex(function (question) {
+                return question.id === currentQuestion.id;
+            });
+
+            if (cardIndex !== -1) {
+                percentage = ((cardIndex + 1) / stageQuestions.length) * 100;
+            }
+        }
+
+        if (progressTrack) {
+            progressTrack.hidden = stageQuestions.length < 2 ||
+                (!complete && (!active || !currentQuestion));
+        }
+
+        if (progressFill) {
+            progressFill.style.width = percentage + '%';
+        }
+
+        item.classList.toggle('is-active', active);
+        item.classList.toggle('is-complete', complete);
+
+        if (number) {
+            number.textContent = complete ? '✓' : String(index + 1);
+        }
+
+        if (active) {
+            item.setAttribute('aria-current', 'step');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+    });
+}
+
 	init();
 
 	function init() {
-		if (form) {
-			form.addEventListener('submit', onSubmit);
-		}
-		root.addEventListener('click', onClick);
-		root.addEventListener('change', onChange);
-		track('started', {});
-	}
+    if (form) {
+        form.addEventListener('submit', onSubmit);
+    }
+    root.addEventListener('click', onClick);
+    root.addEventListener('change', onChange);
+    updateJourney(0);
+    track('started', {});
+}
 
 	function onClick(event) {
 		var target = event.target.closest('[data-action]');
@@ -121,6 +242,8 @@
 		state.questions = [];
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
+		updateJourney(0);
 		request('analyze');
 	}
 
@@ -166,6 +289,7 @@
 
 	function onBack() {
 		if (state.index <= 0) {
+			updateJourney(0);
 			showPanel('intro');
 			if (descriptionInput) {
 				descriptionInput.focus();
@@ -177,8 +301,13 @@
 	}
 
 	function request(phase) {
-		state.lastPhase = phase;
-		showPanel(phase === 'plan' ? 'building' : 'analyzing');
+    state.lastPhase = phase;
+
+    if (phase === 'plan') {
+        updateJourney(3);
+    }
+
+    showPanel(phase === 'plan' ? 'building' : 'analyzing');
 		startLoading();
 		post({
 			description: state.description,
@@ -192,6 +321,7 @@
 			if (data.phase === 'questions' && data.questions && data.questions.length && phase !== 'plan') {
 				state.questions = data.questions;
 				state.index = 0;
+				state.questionHasRendered = false;
 				showPanel('questions');
 				renderQuestion();
 				return;
@@ -218,7 +348,9 @@
 		state.questions = [];
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
 		state.notice = '';
+		updateJourney(0);
 		if (descriptionInput) {
 			descriptionInput.value = '';
 		}
@@ -285,15 +417,12 @@
 			request('plan');
 			return;
 		}
+		updateJourney(journeyStepForQuestion(question), false, question);
 		var visible = visibleQuestions();
-		var step = root.querySelector('[data-step-label]');
-		if (step) {
-			var template = text('progress', 'Question %1$s of %2$s');
-			step.textContent = template.replace('%1$s', String(state.index + 1)).replace('%2$s', String(visible.length));
-		}
+		updateAssessmentProgress(visible);
 		if (continueBtn) {
 			var last = state.index >= visible.length - 1;
-			continueBtn.textContent = last ? text('create', 'Create My MCP Setup Plan →') : text('continue', 'Continue');
+			continueBtn.textContent = last ? text('create', 'Create My MCP Setup Plan') : text('continue', 'Continue');
 		}
 		if (noticeEl) {
 			noticeEl.hidden = !state.notice;
@@ -320,7 +449,13 @@
 		}
 		html += '</fieldset>';
 		questionsMount.innerHTML = html;
-		restoreAnswer(question);
+
+if (state.questionHasRendered) {
+    animateStage(questionsMount);
+}
+state.questionHasRendered = true;
+
+restoreAnswer(question);
 		toggleOtherField(question);
 		var legend = questionsMount.querySelector('legend');
 		if (legend && legend.focus) {
@@ -415,6 +550,7 @@
 
 	function showResult(data) {
 		state.result = data;
+		updateJourney(3, true);
 		var plan = data.plan || {};
 		track('completed', {
 			review_level: plan.review_level || '',
@@ -443,17 +579,99 @@
 	}
 
 	function renderPlan(plan) {
-		var html = '';
-		(plan.sections || []).forEach(function (section) {
-			html += '<section class="zenith-zoho-agent-mcp-planner__section">';
-			html += '<h3 class="zenith-zoho-agent-mcp-planner__section-title">' + escapeHtml(section.number + '. ' + section.title) + '</h3>';
-			(section.blocks || []).forEach(function (block) {
-				html += renderBlock(block);
-			});
-			html += '</section>';
-		});
-		return html;
+	var objective = plan.objective || {};
+	var systems = plan.systems || [];
+	var capabilities = objective.primary_capabilities || [];
+	var tools = (plan.tools || []).map(function (tool) {
+		return tool.tool_name || '';
+	}).filter(Boolean);
+
+	var permissions = plan.permissions && plan.permissions.by_system
+		? summarizePermissions(plan.permissions.by_system)
+		: [];
+
+	var html = '<div class="zenith-zoho-agent-mcp-planner__overview">';
+	html += '<h3 class="zenith-zoho-agent-mcp-planner__section-title">Your setup at a glance</h3>';
+
+	if (objective.summary) {
+		html += '<p class="zenith-zoho-agent-mcp-planner__copy">' + escapeHtml(objective.summary) + '</p>';
 	}
+
+	html += '<div class="zenith-zoho-agent-mcp-planner__overview-grid">';
+	html += renderSummaryCard('Zoho systems', systems);
+	html += renderSummaryCard('Agent capabilities', capabilities);
+	html += renderSummaryCard('Suggested MCP tools', tools);
+	html += renderSummaryCard('Access by system', permissions);
+
+	if (plan.review_level) {
+		html += renderSummaryCard('Security review level', [plan.review_level]);
+	}
+
+	html += '</div>';
+	html += '</div>';
+
+	// Keep the complete technical report available, but collapsed by default.
+	html += '<details class="zenith-zoho-agent-mcp-planner__full-plan">';
+	html += '<summary>View full technical plan</summary>';
+	html += '<div class="zenith-zoho-agent-mcp-planner__full-plan-content">';
+
+	(plan.sections || []).forEach(function (section) {
+		html += '<section class="zenith-zoho-agent-mcp-planner__section">';
+		html += '<h3 class="zenith-zoho-agent-mcp-planner__section-title">' + escapeHtml(section.number + '. ' + section.title) + '</h3>';
+
+		(section.blocks || []).forEach(function (block) {
+			html += renderBlock(block);
+		});
+
+		html += '</section>';
+	});
+
+	html += '</div>';
+	html += '</details>';
+
+	return html;
+}
+
+function renderSummaryCard(title, items) {
+	if (!items || !items.length) {
+		return '';
+	}
+
+	var html = '<article class="zenith-zoho-agent-mcp-planner__overview-card">';
+	html += '<h4>' + escapeHtml(title) + '</h4>';
+	html += '<ul>';
+
+	items.forEach(function (item) {
+		html += '<li>' + escapeHtml(item) + '</li>';
+	});
+
+	html += '</ul>';
+	html += '</article>';
+
+	return html;
+}
+
+function summarizePermissions(rows) {
+	var actions = ['read', 'create', 'update', 'delete', 'send', 'execute', 'approve'];
+	var summaries = [];
+
+	rows.forEach(function (row) {
+		var details = [];
+
+		actions.forEach(function (action) {
+			if (row[action] && row[action].length) {
+				var label = action.charAt(0).toUpperCase() + action.slice(1);
+				details.push(label + ': ' + row[action].join(', '));
+			}
+		});
+
+		if (details.length) {
+			summaries.push((row.system || 'System') + ' — ' + details.join('; '));
+		}
+	});
+
+	return summaries;
+}
 
 	function renderBlock(block) {
 		if (!block) {
@@ -515,7 +733,7 @@
 			html += meta('System', tool.system);
 			html += meta('Operation', tool.operation);
 			html += meta('Access', tool.recommended_access);
-			html += meta('Risk', riskLabel(tool.risk_level), true);
+			html += meta('Risk', tool.risk_level, true);
 			html += meta('Confirmation', tool.confirmation_required);
 			html += '</dl>';
 			html += '<p class="zenith-zoho-agent-mcp-planner__purpose">' + escapeHtml(tool.purpose || '') + '</p>';
@@ -526,10 +744,10 @@
 	}
 
 	function meta(label, value, isRisk) {
-		var shown = value || text('none', 'None');
-		var body = isRisk ? riskLabel(value) : escapeHtml(shown);
-		return '<div><dt>' + escapeHtml(label) + '</dt><dd>' + body + '</dd></div>';
-	}
+    var shown = value || text('none', 'None');
+    var body = isRisk ? riskLabel(value) : escapeHtml(shown);
+    return '<div><dt>' + escapeHtml(label) + '</dt><dd>' + body + '</dd></div>';
+}
 
 	function riskLabel(level) {
 		var name = level || 'Low';
@@ -579,6 +797,21 @@
 		return html;
 	}
 
+	function animateStage(element) {
+    if (!element) {
+        return;
+    }
+
+    element.classList.remove(
+        'zenith-tool-slide-in',
+        'zenith-mcp-fade-in'
+    );
+
+    void element.offsetWidth;
+
+    element.classList.add('zenith-mcp-fade-in');
+}
+
 	function showPanel(name) {
 		state.name = name;
 		root.setAttribute('data-state', name);
@@ -595,6 +828,7 @@
 				title.textContent = text('loading', 'Building your MCP setup plan...');
 			}
 		}
+		animateStage(panels[visible]);
 	}
 
 	function startLoading() {

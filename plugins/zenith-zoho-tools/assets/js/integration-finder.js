@@ -21,7 +21,8 @@
 		index: 0,
 		detected: null,
 		result: null,
-		lastPhase: 'analyze'
+		lastPhase: 'analyze',
+		questionHasRendered: false
 	};
 
 	var panels = {
@@ -35,6 +36,11 @@
 	var form = root.querySelector('.zenith-zoho-integration-finder__form');
 	var descriptionInput = root.querySelector('#zenith-zoho-integration-description');
 	var questionsMount = root.querySelector('[data-questions]');
+
+	var assessmentProgress = root.querySelector('[data-progress]');
+	var assessmentStepLabel = root.querySelector('[data-step-label]');
+	var assessmentProgressBar = root.querySelector('[data-progress-bar]');
+
 	var continueBtn = root.querySelector('[data-action="continue"]');
 	var loadingDetail = root.querySelector('[data-loading-detail]');
 	var resultMount = root.querySelector('[data-result]');
@@ -48,6 +54,7 @@
 		}
 		root.addEventListener('click', onClick);
 		root.addEventListener('change', onChange);
+		updateJourney(0);
 		track('started', {});
 	}
 
@@ -120,6 +127,8 @@
 		state.questions = [];
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
+		updateJourney(0);
 		request('analyze');
 	}
 
@@ -165,6 +174,7 @@
 
 	function onBack() {
 		if (state.index <= 0) {
+			updateJourney(0);
 			showPanel('intro');
 			if (descriptionInput) {
 				descriptionInput.focus();
@@ -176,8 +186,13 @@
 	}
 
 	function request(phase) {
-		state.lastPhase = phase;
-		showPanel('analyzing');
+    state.lastPhase = phase;
+
+    if (phase === 'assess') {
+        updateJourney(3);
+    }
+
+    showPanel('analyzing');
 		startLoading();
 		post({
 			description: state.description,
@@ -189,6 +204,7 @@
 				state.questions = data.questions;
 				state.detected = data.detected || null;
 				state.index = 0;
+				state.questionHasRendered = false;
 				showPanel('question');
 				renderQuestion();
 				return;
@@ -215,7 +231,9 @@
 		state.questions = [];
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
 		state.detected = null;
+		updateJourney(0);
 		if (descriptionInput) {
 			descriptionInput.value = '';
 		}
@@ -257,10 +275,10 @@
 			request('assess');
 			return;
 		}
-		var step = root.querySelector('[data-step-label]');
-		if (step) {
-			step.textContent = text('progress', 'A few more details');
-		}
+
+		updateJourney(journeyStepForQuestion(question), false, question);
+
+		updateAssessmentProgress();
 		if (continueBtn) {
 			var last = state.index >= visibleQuestions().length - 1 && !hasPendingBranch();
 			continueBtn.textContent = last ? text('analyze', 'Analyze Integration') : text('continue', 'Continue');
@@ -287,7 +305,13 @@
 		}
 		html += '</fieldset>';
 		questionsMount.innerHTML = html;
-		restoreAnswer(question);
+
+if (state.questionHasRendered) {
+    animateStage(questionsMount);
+}
+state.questionHasRendered = true;
+
+restoreAnswer(question);
 		toggleOtherField(question);
 		var legend = questionsMount.querySelector('legend');
 		if (legend && legend.focus) {
@@ -460,7 +484,8 @@
 	}
 
 	function showResult(data) {
-		state.result = data;
+    state.result = data;
+    updateJourney(3, true);
 		var assessment = data.assessment || {};
 		track('completed', {
 			complexity: assessment.complexity || '',
@@ -564,6 +589,136 @@
 		return html;
 	}
 
+	function updateAssessmentProgress() {
+    if (!assessmentProgress || !assessmentStepLabel || !assessmentProgressBar) {
+        return;
+    }
+
+    var questions = visibleQuestions();
+    var total = questions.length;
+
+    if (!total) {
+        assessmentProgress.setAttribute('aria-valuenow', '0');
+        assessmentStepLabel.textContent = '';
+        assessmentProgressBar.style.width = '0%';
+        return;
+    }
+
+    var current = state.index + 1;
+    var percentage = Math.round((current / total) * 100);
+
+    assessmentProgress.setAttribute(
+        'aria-valuenow',
+        String(percentage)
+    );
+
+    assessmentStepLabel.textContent = text(
+        'stepOf',
+        'Question %1$s of %2$s'
+    )
+        .replace('%1$s', String(current))
+        .replace('%2$s', String(total));
+
+    assessmentProgressBar.style.width = percentage + '%';
+}
+
+	function journeyStepForQuestion(question) {
+    var stages = {
+        systems: 0,
+        data_types: 0,
+
+        direction: 1,
+        source_of_truth: 1,
+        trigger: 1,
+
+        volume: 2,
+        existing_integration: 2,
+        requirements: 2
+    };
+
+    if (!question || !question.id) {
+        return 0;
+    }
+
+    return Object.prototype.hasOwnProperty.call(stages, question.id)
+        ? stages[question.id]
+        : 0;
+}
+
+function updateJourney(activeStep, allComplete, currentQuestion) {
+    var questions = visibleQuestions();
+    var steps = root.querySelectorAll('[data-journey-step]');
+
+    steps.forEach(function (item) {
+        var index = parseInt(item.getAttribute('data-journey-step'), 10);
+
+        if (isNaN(index)) {
+            return;
+        }
+
+        var stageQuestions = questions.filter(function (question) {
+            return journeyStepForQuestion(question) === index;
+        });
+
+        var complete = Boolean(allComplete) || index < activeStep;
+        var active = !allComplete && index === activeStep;
+
+        var number = item.querySelector('[data-journey-number]');
+        var progressTrack = item.querySelector('[data-journey-progress]');
+        var progressFill = item.querySelector('[data-journey-progress-fill]');
+
+        var percentage = 0;
+
+        if (complete) {
+            percentage = 100;
+        } else if (active && currentQuestion && stageQuestions.length) {
+            var cardIndex = stageQuestions.findIndex(function (question) {
+                return question.id === currentQuestion.id;
+            });
+
+            if (cardIndex !== -1) {
+                percentage = ((cardIndex + 1) / stageQuestions.length) * 100;
+            }
+        }
+
+        if (progressTrack) {
+            progressTrack.hidden = stageQuestions.length < 2;
+        }
+
+        if (progressFill) {
+            progressFill.style.width = percentage + '%';
+        }
+
+        item.classList.toggle('is-active', active);
+        item.classList.toggle('is-complete', complete);
+
+        if (number) {
+            number.textContent = complete ? '✓' : String(index + 1);
+        }
+
+        if (active) {
+            item.setAttribute('aria-current', 'step');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+    });
+}
+
+function animateStage(element) {
+    if (!element) {
+        return;
+    }
+
+    element.classList.remove(
+        'zenith-tool-slide-in',
+        'zenith-if-fade-in'
+    );
+
+    void element.offsetWidth;
+
+    element.classList.add('zenith-if-fade-in');
+}
+
 	function showPanel(name) {
 		state.name = name;
 		root.setAttribute('data-state', name);
@@ -573,6 +728,7 @@
 			}
 			panels[key].hidden = key !== name;
 		});
+		animateStage(panels[name]);
 	}
 
 	function startLoading() {

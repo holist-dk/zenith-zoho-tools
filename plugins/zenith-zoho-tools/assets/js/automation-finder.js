@@ -21,9 +21,9 @@
 	var form = root.querySelector('.zenith-zoho-automation-finder__form');
 	var descriptionInput = root.querySelector('#zenith-zoho-automation-description');
 	var questionsMount = root.querySelector('[data-questions]');
-	var stepLabel = root.querySelector('[data-step-label]');
-	var progress = root.querySelector('[data-progress]');
-	var progressBar = root.querySelector('[data-progress-bar]');
+	var assessmentProgress = root.querySelector('[data-progress]');
+var assessmentStepLabel = root.querySelector('[data-step-label]');
+var assessmentProgressBar = root.querySelector('[data-progress-bar]');
 
 	var state = {
 		description: '',
@@ -48,6 +48,7 @@
 			form.addEventListener('submit', onDescribeSubmit);
 		}
 		root.addEventListener('click', onClick);
+		updateJourney(0, false, null);
 		track('started');
 	}
 
@@ -68,6 +69,10 @@
 			if (action === 'book' && window.ZenithConsultation) {
 				window.ZenithConsultation.openBooking(event, target, root);
 			}
+		} else if (action === 'back') {
+			onBack();
+		} else if (action === 'skip') {
+			onSkip();
 		}
 	}
 
@@ -92,6 +97,7 @@
 		state.answers = {};
 		state.questions = [];
 		state.questionIndex = 0;
+		updateJourney(0, false, null);
 		submitDescribe();
 	}
 
@@ -110,53 +116,124 @@
 	}
 
 	function onContinue() {
-		clearError('questions');
-		var question = state.questions[state.questionIndex];
-		if (!question) {
-			finalize();
-			return;
-		}
-		var answer = readAnswer(question);
-		if (answer === null || (Array.isArray(answer) && !answer.length)) {
-			showError('questions', t('questionError', 'Please select an option to continue.'));
-			return;
-		}
+	clearError('questions');
 
-		if (question.id === 'process_focus' && answer === 'other') {
-			showPanel('describe');
-			showError('description', t('otherProcess', 'Describe one repetitive process you would like to look at first.'));
-			if (descriptionInput) {
-				descriptionInput.focus();
-			}
-			return;
-		}
-
-		if (question.id === 'process_focus') {
-			var option = (question.options || []).filter(function (item) {
-				return item.value === answer;
-			})[0];
-			if (option && option.fill) {
-				state.description = option.fill;
-				if (descriptionInput) {
-					descriptionInput.value = option.fill;
-				}
-			}
-			state.answers = {};
-			track('question_answered', { question: question.id, answer: answer });
-			submitDescribe();
-			return;
-		}
-
-		state.answers[question.id] = answer;
-		track('question_answered', { question: question.id, answer: answer });
-
-		if (state.questionIndex < state.questions.length - 1) {
-			state.questionIndex += 1;
-			renderQuestion();
-			return;
-		}
+	var question = state.questions[state.questionIndex];
+	if (!question) {
 		finalize();
+		return;
 	}
+
+	var answer = readAnswer(question);
+	if (answer === null || (Array.isArray(answer) && !answer.length)) {
+		showError('questions', t('questionError', 'Please select an option to continue.'));
+		return;
+	}
+
+	if (question.id === 'process_focus' && answer === 'other') {
+		showPanel('describe');
+		updateJourney(0, false, null);
+		showError('description', t('otherProcess', 'Describe one repetitive process you would like to look at first.'));
+
+		if (descriptionInput) {
+			descriptionInput.focus();
+		}
+		return;
+	}
+
+	if (question.id === 'process_focus') {
+		var option = (question.options || []).filter(function (item) {
+			return item.value === answer;
+		})[0];
+
+		if (option && option.fill) {
+			state.description = option.fill;
+
+			if (descriptionInput) {
+				descriptionInput.value = option.fill;
+			}
+		}
+
+		state.answers = {};
+		state.questions = [];
+		state.questionIndex = 0;
+
+		track('question_answered', {
+			question: question.id,
+			answer: answer
+		});
+
+		updateJourney(0, false, null);
+		submitDescribe();
+		return;
+	}
+
+	state.answers[question.id] = answer;
+
+	track('question_answered', {
+		question: question.id,
+		answer: answer
+	});
+
+	advanceQuestion();
+}
+
+function onSkip() {
+	clearError('questions');
+
+	var question = state.questions[state.questionIndex];
+
+	if (!question || question.id === 'process_focus') {
+		return;
+	}
+
+	state.answers[question.id] = null;
+
+	track('question_skipped', {
+		question: question.id
+	});
+
+	advanceQuestion();
+}
+
+function onBack() {
+	clearError('questions');
+
+	var currentQuestion = state.questions[state.questionIndex];
+
+	// Preserve the current selection before navigating backwards.
+	if (currentQuestion && currentQuestion.id !== 'process_focus') {
+		var currentAnswer = readAnswer(currentQuestion);
+
+		state.answers[currentQuestion.id] =
+			Array.isArray(currentAnswer) && !currentAnswer.length
+				? null
+				: currentAnswer;
+	}
+
+	if (state.questionIndex > 0) {
+		state.questionIndex -= 1;
+		renderQuestion();
+		return;
+	}
+
+	showPanel('describe');
+	updateJourney(0, false, null);
+
+	if (descriptionInput) {
+		descriptionInput.focus();
+	}
+}
+
+function advanceQuestion() {
+	if (state.questionIndex < state.questions.length - 1) {
+		state.questionIndex += 1;
+		renderQuestion();
+		return;
+	}
+
+	finalize();
+}
 
 	function finalize() {
 		setLoading(true);
@@ -222,65 +299,82 @@
 	}
 
 	function renderQuestion() {
-		var question = state.questions[state.questionIndex];
-		if (!question || !questionsMount) {
-			return;
-		}
-		var total = state.questions.length;
-		var current = state.questionIndex + 1;
-		var percent = Math.round((current / total) * 100);
-		if (stepLabel) {
-			stepLabel.textContent = t('stepOf', 'Question %1$s of %2$s').replace('%1$s', String(current)).replace('%2$s', String(total));
-		}
-		if (progress) {
-			progress.setAttribute('aria-valuenow', String(percent));
-			progress.setAttribute('aria-valuetext', stepLabel ? stepLabel.textContent : '');
-		}
-		if (progressBar) {
-			progressBar.style.width = percent + '%';
-		}
+    var question = state.questions[state.questionIndex];
 
-		questionsMount.innerHTML = '';
-		var fieldset = document.createElement('fieldset');
-		fieldset.className = 'zenith-zoho-automation-finder__fieldset';
-		var legend = document.createElement('legend');
-		legend.className = 'zenith-zoho-automation-finder__question-label';
-		legend.textContent = question.label || '';
-		fieldset.appendChild(legend);
+    if (!question || !questionsMount) {
+        return;
+    }
 
-		var options = document.createElement('div');
-		options.className = 'zenith-zoho-automation-finder__options';
-		options.setAttribute('role', 'group');
-		options.setAttribute('aria-label', question.label || '');
+    updateAssessmentProgress();
+    updateJourney(journeyStepForQuestion(question), false, question);
 
-		(question.options || []).forEach(function (opt, index) {
-			var id = 'zenith-af-' + question.id + '-' + index;
-			var label = document.createElement('label');
-			label.className = 'zenith-zoho-automation-finder__option';
-			label.setAttribute('for', id);
-			var input = document.createElement('input');
-			input.className = 'zenith-zoho-automation-finder__option-input';
-			input.type = question.type === 'multi' ? 'checkbox' : 'radio';
-			input.id = id;
-			input.name = question.type === 'multi' ? 'zenith_af_' + question.id + '[]' : 'zenith_af_' + question.id;
-			input.value = opt.value;
-			var text = document.createElement('span');
-			text.textContent = opt.label || '';
-			label.appendChild(input);
-			label.appendChild(text);
-			options.appendChild(label);
-		});
-
-		fieldset.appendChild(options);
-		questionsMount.appendChild(fieldset);
-		var first = questionsMount.querySelector('input');
-		if (first) {
-			first.focus();
-		}
+	var skipButton = root.querySelector('[data-action="skip"]');
+	if (skipButton) {
+		skipButton.hidden = question.id === 'process_focus';
 	}
+
+	questionsMount.innerHTML = '';
+
+	var fieldset = document.createElement('fieldset');
+	fieldset.className = 'zenith-zoho-automation-finder__fieldset';
+
+	var legend = document.createElement('legend');
+	legend.className = 'zenith-zoho-automation-finder__question-label';
+	legend.textContent = question.label || '';
+	fieldset.appendChild(legend);
+
+	var options = document.createElement('div');
+	options.className = 'zenith-zoho-automation-finder__options';
+	options.setAttribute('role', 'group');
+	options.setAttribute('aria-label', question.label || '');
+
+	var savedAnswer = state.answers[question.id];
+
+	(question.options || []).forEach(function (opt, index) {
+		var id = 'zenith-af-' + question.id + '-' + index;
+
+		var label = document.createElement('label');
+		label.className = 'zenith-zoho-automation-finder__option';
+		label.setAttribute('for', id);
+
+		var input = document.createElement('input');
+		input.className = 'zenith-zoho-automation-finder__option-input';
+		input.type = question.type === 'multi' ? 'checkbox' : 'radio';
+		input.id = id;
+		input.name = question.type === 'multi'
+			? 'zenith_af_' + question.id + '[]'
+			: 'zenith_af_' + question.id;
+		input.value = opt.value;
+
+		if (question.type === 'multi') {
+			input.checked = Array.isArray(savedAnswer) &&
+				savedAnswer.indexOf(opt.value) !== -1;
+		} else {
+			input.checked = savedAnswer === opt.value;
+		}
+
+		var text = document.createElement('span');
+		text.textContent = opt.label || '';
+
+		label.appendChild(input);
+		label.appendChild(text);
+		options.appendChild(label);
+	});
+
+	fieldset.appendChild(options);
+	questionsMount.appendChild(fieldset);
+
+	animateIn(questionsMount);
+
+	var first = questionsMount.querySelector('input');
+	if (first) {
+		first.focus();
+	}
+}
 
 	function showResult(data) {
 		state.result = data;
+		updateJourney(3, true, null);
 		track('completed', {
 			count: data.summary ? data.summary.count : (data.opportunities || []).length
 		});
@@ -498,6 +592,7 @@
 		state.questionIndex = 0;
 		state.answers = {};
 		state.result = null;
+		updateJourney(0, false, null);
 		if (descriptionInput) {
 			descriptionInput.value = '';
 		}
@@ -509,20 +604,153 @@
 		}
 	}
 
-	function showPanel(name) {
-		Object.keys(panels).forEach(function (key) {
-			if (!panels[key]) {
-				return;
-			}
-			panels[key].hidden = key !== name;
-		});
-		root.setAttribute('data-state', name);
-		if (name === 'result') {
-			root.setAttribute('aria-labelledby', 'zenith-zoho-automation-result-heading');
-		} else {
-			root.setAttribute('aria-labelledby', 'zenith-zoho-automation-heading');
-		}
+	function updateAssessmentProgress() {
+    if (!assessmentProgress || !assessmentStepLabel || !assessmentProgressBar) {
+        return;
+    }
+
+    var total = state.questions.length;
+
+    if (!total) {
+        assessmentProgress.setAttribute('aria-valuenow', '0');
+        assessmentStepLabel.textContent = '';
+        assessmentProgressBar.style.width = '0%';
+        return;
+    }
+
+    var current = state.questionIndex + 1;
+    var percentage = Math.round((current / total) * 100);
+
+    assessmentProgress.setAttribute('aria-valuenow', String(percentage));
+
+    assessmentStepLabel.textContent = t(
+        'stepOf',
+        'Question %1$s of %2$s'
+    )
+        .replace('%1$s', String(current))
+        .replace('%2$s', String(total));
+
+    assessmentProgressBar.style.width = percentage + '%';
+}
+
+	function journeyStepForQuestion(question) {
+	var stages = {
+		process_focus: 0,
+		products: 0,
+		accounting_system: 0,
+		assignment_method: 0,
+		sync_systems: 0,
+
+		frequency: 1,
+		time_per_occurrence: 1,
+		people: 1,
+
+		existing_automation: 2
+	};
+
+	if (!question || !question.id) {
+		return 0;
 	}
+
+	return Object.prototype.hasOwnProperty.call(stages, question.id)
+		? stages[question.id]
+		: 0;
+}
+
+function updateJourney(activeStep, allComplete, currentQuestion) {
+	var items = root.querySelectorAll('[data-journey-step]');
+
+	items.forEach(function (item) {
+		var stepIndex = parseInt(item.getAttribute('data-journey-step'), 10);
+
+		if (isNaN(stepIndex)) {
+			return;
+		}
+
+		var isComplete = !!allComplete || stepIndex < activeStep;
+		var isActive = !allComplete && stepIndex === activeStep;
+
+		item.classList.toggle('is-active', isActive);
+		item.classList.toggle('is-complete', isComplete);
+
+		if (isActive) {
+			item.setAttribute('aria-current', 'step');
+		} else {
+			item.removeAttribute('aria-current');
+		}
+
+		var number = item.querySelector('[data-journey-number]');
+		if (number) {
+			number.textContent = isComplete ? '✓' : String(stepIndex + 1);
+		}
+
+		var progress = item.querySelector('[data-journey-progress]');
+		var progressFill = item.querySelector('[data-journey-progress-fill]');
+
+		if (!progress || !progressFill) {
+			return;
+		}
+
+		var stageQuestions = state.questions.filter(function (question) {
+			return journeyStepForQuestion(question) === stepIndex;
+		});
+
+		progress.hidden = stageQuestions.length < 2 || (!isActive && !isComplete);
+
+		var percent = 0;
+
+		if (isComplete) {
+			percent = 100;
+		} else if (isActive && currentQuestion && stageQuestions.length > 1) {
+			var questionPosition = stageQuestions.indexOf(currentQuestion);
+
+			if (questionPosition !== -1) {
+				percent = Math.round(
+					((questionPosition + 1) / stageQuestions.length) * 100
+				);
+			}
+		}
+
+		progressFill.style.width = percent + '%';
+	});
+}
+
+function animateIn(element) {
+	if (!element) {
+		return;
+	}
+
+	element.classList.remove('zenith-automation-fade-in');
+
+	// Restart the fade animation.
+	void element.offsetWidth;
+
+	element.classList.add('zenith-automation-fade-in');
+}
+
+	function showPanel(name) {
+	Object.keys(panels).forEach(function (key) {
+		if (!panels[key]) {
+			return;
+		}
+
+		panels[key].hidden = key !== name;
+
+		if (key === name) {
+			animateIn(panels[key]);
+		} else {
+			panels[key].classList.remove('zenith-automation-fade-in');
+		}
+	});
+
+	root.setAttribute('data-state', name);
+
+	if (name === 'result') {
+		root.setAttribute('aria-labelledby', 'zenith-zoho-automation-result-heading');
+	} else {
+		root.setAttribute('aria-labelledby', 'zenith-zoho-automation-heading');
+	}
+}
 
 	function setLoading(isLoading) {
 		root.classList.toggle('is-loading', !!isLoading);

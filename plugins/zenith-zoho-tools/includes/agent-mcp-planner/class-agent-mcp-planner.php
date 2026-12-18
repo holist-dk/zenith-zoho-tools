@@ -86,7 +86,7 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 				'analyticsEvents'     => Zenith_Agent_Mcp_Config::analytics_events(),
 				'loadingMessages'     => Zenith_Agent_Mcp_Config::loading_messages(),
 				'i18n'                => array(
-					'create'           => __( 'Create My MCP Setup Plan →', 'zenith-zoho-tools' ),
+					'create'           => __( 'Create My MCP Setup Plan', 'zenith-zoho-tools' ),
 					'continue'         => __( 'Continue', 'zenith-zoho-tools' ),
 					'back'             => __( 'Back', 'zenith-zoho-tools' ),
 					'skip'             => __( 'Skip', 'zenith-zoho-tools' ),
@@ -118,12 +118,95 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 		$this->enqueue_assets();
 		$booking = $this->plugin->get_booking_url();
 		$plans   = $this->plugin->get_consultancy_plans_url();
-		$placeholder = "Example:\n\nI want an agent that can look up customer information in Zoho CRM, check invoices in Zoho Books, and create follow-up tasks for the sales team.\n\nOr:\n\nI want an agent that can answer questions about our CRM data but should not modify records.";
+		$placeholder = "I want an agent that can look up customer information in Zoho CRM, check invoices in Zoho Books, and create follow-up tasks for the sales team.\nOr\nI want an agent that can answer questions about our CRM data but should not modify records.";
 
 		ob_start();
 		?>
 		<section class="zenith-zoho-agent-mcp-planner zenith-zoho-tool" id="zenith-zoho-agent-mcp-planner" aria-labelledby="zenith-zoho-agent-mcp-heading" data-state="intro">
-			<div class="zenith-zoho-agent-mcp-planner__shell zenith-zoho-tool__shell">
+		
+		<div class="zenith-zoho-agent-mcp-planner__shell zenith-zoho-tool__shell">
+			<!-- Planning journey sidebar -->
+
+<aside class="zenith-zoho-tool__sidebar zenith-zoho-agent-mcp-planner__sidebar">
+
+    <div class="zenith-zoho-tool__sidebar-content">
+
+        <span class="zenith-zoho-tool__sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="3" width="6" height="5" rx="1"/>
+                <rect x="3" y="16" width="6" height="5" rx="1"/>
+                <rect x="15" y="16" width="6" height="5" rx="1"/>
+                <path d="M12 8v3M6 16v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2"/>
+            </svg>
+        </span>
+
+        <h3><?php echo esc_html__( 'Zoho Agent MCP Planner', 'zenith-zoho-tools' ); ?></h3>
+
+        <p class="zenith-zoho-tool__sidebar-description">
+            <?php echo esc_html__( 'A practical roadmap for connecting your Zoho Agent to the systems and data it needs.', 'zenith-zoho-tools' ); ?>
+        </p>
+
+        <p class="zenith-zoho-tool__journey-kicker">
+            YOUR PLANNING JOURNEY
+        </p>
+
+        <ol class="zenith-zoho-tool__journey-list" aria-label="<?php echo esc_attr__( 'Planning journey steps', 'zenith-zoho-tools' ); ?>">
+            <li class="is-active" data-journey-step="0">
+                <span data-journey-number>1</span>
+                <div>
+                    <strong>Environment & MCP strategy</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="1">
+                <span data-journey-number>2</span>
+                <div>
+                    <strong>Agent permissions</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="2">
+                <span data-journey-number>3</span>
+                <div>
+                    <strong>Delivery priorities</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="3">
+                <span data-journey-number>4</span>
+                <div>
+                    <strong>Review your roadmap</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+        </ol>
+
+    </div>
+
+    <p class="zenith-zoho-tool__sidebar-note">
+        Keep passwords, API keys, access tokens and other credentials out of this planner.
+    </p>
+
+</aside>
+
+
 				<div class="zenith-zoho-agent-mcp-planner__panel" data-panel="intro">
 					<p class="zenith-zoho-agent-mcp-planner__eyebrow"><?php echo esc_html__( 'Zoho Agent MCP Setup Planner', 'zenith-zoho-tools' ); ?></p>
 					<h1 class="zenith-zoho-agent-mcp-planner__heading" id="zenith-zoho-agent-mcp-heading">
@@ -149,9 +232,6 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 							<p class="zenith-zoho-agent-mcp-planner__hint">
 								<?php echo esc_html__( 'Describe the business task in plain language. You do not need to know MCP terminology.', 'zenith-zoho-tools' ); ?>
 							</p>
-							<p class="zenith-zoho-agent-mcp-planner__warning">
-								<?php echo esc_html( Zenith_Agent_Mcp_Config::credential_warning() ); ?>
-							</p>
 							<p class="zenith-zoho-agent-mcp-planner__error" data-error-for="description" hidden role="alert"></p>
 						</div>
 						<div class="zenith-zoho-agent-mcp-planner__examples" role="group" aria-label="<?php echo esc_attr__( 'Example prompts', 'zenith-zoho-tools' ); ?>">
@@ -165,11 +245,14 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 								><?php echo esc_html( $example['label'] ); ?></button>
 							<?php endforeach; ?>
 						</div>
-						<div class="zenith-zoho-agent-mcp-planner__actions zenith-zoho-agent-mcp-planner__actions--center">
-							<button type="submit" class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="create">
-								<?php echo esc_html__( 'Create My MCP Setup Plan →', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
+		<div class="zenith-zoho-agent-mcp-planner__actions zenith-zoho-agent-mcp-planner__actions--center">
+    <button type="submit" class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="create">
+        <?php echo esc_html__( 'Create My MCP Setup Plan', 'zenith-zoho-tools' ); ?>
+    </button>
+	<p class="zenith-zoho-agent-mcp-planner__time-note">
+    <?php echo esc_html__( 'Takes approximately 60 seconds', 'zenith-zoho-tools' ); ?>
+</p>
+</div>
 					</form>
 				</div>
 
@@ -183,9 +266,32 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 				</div>
 
 				<div class="zenith-zoho-agent-mcp-planner__panel" data-panel="questions" hidden>
-					<p class="zenith-zoho-agent-mcp-planner__step" data-step-label></p>
-					<p class="zenith-zoho-agent-mcp-planner__warning" data-notice hidden></p>
-					<div class="zenith-zoho-agent-mcp-planner__questions" data-questions></div>
+
+    <div class="zenith-zoho-tool__assessment-progress"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-progress
+    >
+        <div class="zenith-zoho-tool__assessment-progress-heading">
+            <p class="zenith-zoho-tool__assessment-progress-kicker">
+                <?php echo esc_html__( 'YOUR ASSESSMENT', 'zenith-zoho-tools' ); ?>
+            </p>
+
+            <p class="zenith-zoho-tool__assessment-step"
+                data-step-label></p>
+        </div>
+
+        <div class="zenith-zoho-tool__assessment-progress-track">
+            <div class="zenith-zoho-tool__assessment-progress-bar"
+                data-progress-bar></div>
+        </div>
+    </div>
+
+    <p class="zenith-zoho-agent-mcp-planner__warning" data-notice hidden></p>
+
+    <div class="zenith-zoho-agent-mcp-planner__questions" data-questions></div>
 					<p class="zenith-zoho-agent-mcp-planner__error" data-error-for="question" hidden role="alert"></p>
 					<div class="zenith-zoho-agent-mcp-planner__actions">
 						<button type="button" class="zenith-zoho-agent-mcp-planner__ghost" data-action="back">
@@ -212,17 +318,29 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 						<p class="zenith-zoho-agent-mcp-planner__intro">
 							<?php echo esc_html__( 'A Zenith consultant can review the Agent requirements, MCP architecture, permissions, authentication, and production configuration with you.', 'zenith-zoho-tools' ); ?>
 						</p>
-						<div class="zenith-zoho-agent-mcp-planner__actions zenith-zoho-agent-mcp-planner__actions--center">
-							<a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo esc_html__( 'Discuss My MCP Setup →', 'zenith-zoho-tools' ); ?>
-							</a>
-							<a class="zenith-zoho-agent-mcp-planner__secondary-link" href="<?php echo esc_url( $plans ); ?>">
-								<?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
-							</a>
-							<button type="button" class="zenith-zoho-agent-mcp-planner__link-btn" data-action="restart">
-								<?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
+						<div class="zenith-consultation" data-consultation-mount></div>
+						<div class="zenith-zoho-agent-mcp-planner__cta-actions">
+
+    <a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+       data-action="book"
+       href="<?php echo esc_url( $booking ); ?>"
+       target="_blank"
+       rel="noopener noreferrer">
+        <?php echo esc_html__( 'Discuss My MCP Setup', 'zenith-zoho-tools' ); ?>
+    </a>
+
+    <button type="button"
+            class="zenith-zoho-agent-mcp-planner__cta-secondary"
+            data-action="restart">
+        <?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
+    </button>
+
+    <a class="zenith-zoho-agent-mcp-planner__cta-consultancy"
+       href="<?php echo esc_url( $plans ); ?>">
+        <?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
+    </a>
+
+</div>
 					</div>
 					<p class="zenith-zoho-agent-mcp-planner__disclaimer">
 						<?php echo esc_html( Zenith_Agent_Mcp_Config::disclaimer() ); ?>
@@ -245,16 +363,6 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 						</button>
 					</div>
 				</div>
-			</div>
-
-			<div class="zenith-zoho-agent-mcp-planner__seo">
-				<h2><?php echo esc_html__( 'Plan Your Zoho Agent MCP Configuration', 'zenith-zoho-tools' ); ?></h2>
-				<p>
-					<?php echo esc_html__( 'MCP can give AI agents structured access to business systems and actions. A useful implementation requires more than connecting a tool. The Agent needs carefully defined capabilities, permissions, authentication, data boundaries, confirmation policies, and monitoring.', 'zenith-zoho-tools' ); ?>
-				</p>
-				<p>
-					<?php echo esc_html__( 'Zenith Innovations can help businesses plan and implement Zoho Agent and MCP-based workflows with an emphasis on practical architecture, controlled access, and maintainability.', 'zenith-zoho-tools' ); ?>
-				</p>
 			</div>
 		</section>
 		<?php

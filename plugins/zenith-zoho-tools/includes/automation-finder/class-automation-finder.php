@@ -82,9 +82,9 @@ class Zenith_Zoho_Automation_Finder {
 				'consultancyPlansUrl' => esc_url_raw( $this->plugin->get_consultancy_plans_url() ),
 				'analyticsPrefix'     => $this->plugin->get_analytics_prefix( 'automation_finder' ),
 				'i18n'                => array(
-					'find'            => __( 'Find Automation Opportunities →', 'zenith-zoho-tools' ),
-					'continue'        => __( 'Continue →', 'zenith-zoho-tools' ),
-					'discuss'         => __( 'Discuss My Automation Opportunities →', 'zenith-zoho-tools' ),
+					'find'            => __( 'Find Automation Opportunities', 'zenith-zoho-tools' ),
+					'continue'        => __( 'Continue', 'zenith-zoho-tools' ),
+					'discuss'         => __( 'Discuss My Automation Opportunities', 'zenith-zoho-tools' ),
 					'startAgain'      => __( 'Start Again', 'zenith-zoho-tools' ),
 					'viewPlans'       => __( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ),
 					'descriptionError'=> __( 'Describe one repetitive task, process, or workflow to continue.', 'zenith-zoho-tools' ),
@@ -140,114 +140,310 @@ class Zenith_Zoho_Automation_Finder {
 
 		ob_start();
 		?>
-		<section class="zenith-zoho-automation-finder zenith-zoho-tool" id="zenith-zoho-automation-finder" aria-labelledby="zenith-zoho-automation-heading" data-state="describe">
-			<div class="zenith-zoho-automation-finder__shell zenith-zoho-tool__shell">
-				<div class="zenith-zoho-automation-finder__panel" data-panel="describe">
-					<p class="zenith-zoho-automation-finder__eyebrow"><?php echo esc_html__( 'Zoho Automation Opportunity Finder', 'zenith-zoho-tools' ); ?></p>
-					<h2 class="zenith-zoho-automation-finder__heading" id="zenith-zoho-automation-heading">
-						<?php echo esc_html__( 'What could you automate?', 'zenith-zoho-tools' ); ?>
-					</h2>
-					<p class="zenith-zoho-automation-finder__intro">
-						<?php echo esc_html__( 'Tell us about the repetitive work your team currently does manually.', 'zenith-zoho-tools' ); ?>
-					</p>
-					<p class="zenith-zoho-automation-finder__support">
-						<?php echo esc_html__( 'We\'ll identify processes that may be good candidates for Zoho automation.', 'zenith-zoho-tools' ); ?>
-					</p>
-					<p class="zenith-zoho-automation-finder__quote">
-						<?php echo esc_html__( 'Describe a repetitive task, process or workflow. We\'ll break it down and identify potential automation opportunities.', 'zenith-zoho-tools' ); ?>
-					</p>
+		<section class="zenith-zoho-automation-finder zenith-zoho-tool"
+			id="zenith-zoho-automation-finder"
+			aria-labelledby="zenith-zoho-automation-heading"
+			data-state="describe">
 
-					<form class="zenith-zoho-automation-finder__form" novalidate>
-						<div class="zenith-zoho-automation-finder__field">
-							<label class="zenith-zoho-automation-finder__label" for="zenith-zoho-automation-description">
-								<?php echo esc_html__( 'What do you currently do manually?', 'zenith-zoho-tools' ); ?>
-							</label>
-							<textarea
-								id="zenith-zoho-automation-description"
-								name="description"
-								class="zenith-zoho-automation-finder__textarea"
-								rows="6"
-								required
-								placeholder="<?php echo esc_attr__( 'When a new lead comes in, someone checks the website form, creates a CRM record, assigns it to a salesperson, sends an email and creates a follow-up task.', 'zenith-zoho-tools' ); ?>"
-							></textarea>
-							<p class="zenith-zoho-automation-finder__error" data-error-for="description" hidden></p>
-						</div>
+			<div class="zenith-zoho-automation-finder__assessment-card">
 
-						<div class="zenith-zoho-automation-finder__examples">
-							<p class="zenith-zoho-automation-finder__examples-label" id="zenith-zoho-automation-examples-label">
-								<?php echo esc_html__( 'Examples', 'zenith-zoho-tools' ); ?>
-							</p>
-							<ul class="zenith-zoho-automation-finder__example-list">
-								<?php foreach ( $examples as $example ) : ?>
-									<li>
-										<button type="button" class="zenith-zoho-automation-finder__example" data-action="example" data-example="<?php echo esc_attr( $example ); ?>">
-											<span class="zenith-zoho-automation-finder__example-kicker"><?php echo esc_html__( 'Example', 'zenith-zoho-tools' ); ?></span>
-											<span class="zenith-zoho-automation-finder__example-text"><?php echo esc_html( $example ); ?></span>
-										</button>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</div>
+				<!-- Automation journey sidebar -->
+				<aside class="zenith-zoho-automation-finder__sidebar zenith-zoho-tool__sidebar"
+					aria-label="<?php echo esc_attr__( 'Automation assessment journey', 'zenith-zoho-tools' ); ?>">
 
-						<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--end">
-							<button type="submit" class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="find">
-								<?php echo esc_html__( 'Find Automation Opportunities →', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
-					</form>
-				</div>
+					<div class="zenith-zoho-tool__sidebar-content">
 
-				<div class="zenith-zoho-automation-finder__panel" data-panel="questions" hidden>
-					<div class="zenith-zoho-automation-finder__progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="<?php echo esc_attr__( 'Assessment progress', 'zenith-zoho-tools' ); ?>" data-progress>
-						<div class="zenith-zoho-automation-finder__progress-track">
-							<div class="zenith-zoho-automation-finder__progress-bar" data-progress-bar></div>
-						</div>
-						<p class="zenith-zoho-automation-finder__step" data-step-label></p>
-					</div>
-					<div class="zenith-zoho-automation-finder__questions" data-questions></div>
-					<p class="zenith-zoho-automation-finder__error" data-error-for="questions" hidden></p>
-					<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--end">
-						<button type="button" class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="continue">
-							<?php echo esc_html__( 'Continue →', 'zenith-zoho-tools' ); ?>
-						</button>
-					</div>
-				</div>
+						<span class="zenith-zoho-tool__sidebar-icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+								stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+								<rect x="9" y="9" width="6" height="6" rx="1" />
+								<path d="M12 3v4M12 17v4M3 12h4M17 12h4" />
+								<path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2" />
+							</svg>
+						</span>
 
-				<div class="zenith-zoho-automation-finder__panel" data-panel="result" hidden>
-					<div aria-live="polite" data-result-live>
-						<p class="zenith-zoho-automation-finder__eyebrow"><?php echo esc_html__( 'Your automation opportunities', 'zenith-zoho-tools' ); ?></p>
-						<h2 class="zenith-zoho-automation-finder__heading" id="zenith-zoho-automation-result-heading" tabindex="-1" data-result-heading></h2>
-						<p class="zenith-zoho-automation-finder__intro" data-result-support>
-							<?php echo esc_html__( 'These are potential candidates based on what you described. They are not a confirmation that a specific build is already possible.', 'zenith-zoho-tools' ); ?>
+						<h2>
+    <?php echo esc_html__( 'Zoho Automation Opportunity Finder', 'zenith-zoho-tools' ); ?>
+</h2>
+
+						<p class="zenith-zoho-tool__sidebar-description">
+							<?php echo esc_html__( 'Identify repetitive work and discover practical opportunities to automate your business processes.', 'zenith-zoho-tools' ); ?>
 						</p>
-						<div class="zenith-zoho-automation-finder__workload" data-result-workload hidden></div>
-						<div class="zenith-zoho-automation-finder__notes" data-result-notes hidden></div>
-						<div class="zenith-zoho-automation-finder__opportunities" data-result-opportunities></div>
-						<div class="zenith-zoho-automation-finder__services" data-result-services hidden></div>
-						<p class="zenith-zoho-automation-finder__disclaimer" data-result-disclaimer></p>
-					</div>
-					<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--center">
-						<a class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html__( 'Discuss My Automation Opportunities →', 'zenith-zoho-tools' ); ?>
-						</a>
-						<a class="zenith-zoho-automation-finder__secondary" href="<?php echo esc_url( $plans ); ?>">
-							<?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
-						</a>
-						<button type="button" class="zenith-zoho-automation-finder__link-btn" data-action="restart">
-							<?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
-						</button>
-					</div>
-				</div>
 
-				<div class="zenith-zoho-automation-finder__panel" data-panel="fallback" hidden>
-					<p class="zenith-zoho-automation-finder__intro" data-fallback-message></p>
-					<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--center">
-						<a class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book-fallback" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html__( 'Discuss My Automation Opportunities →', 'zenith-zoho-tools' ); ?>
-						</a>
-						<button type="button" class="zenith-zoho-automation-finder__link-btn" data-action="restart">
-							<?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
-						</button>
+						<p class="zenith-zoho-tool__journey-kicker">
+							<?php echo esc_html__( 'YOUR AUTOMATION JOURNEY', 'zenith-zoho-tools' ); ?>
+						</p>
+
+						<ol class="zenith-zoho-tool__journey-list">
+							<li class="is-active" data-journey-step="0" aria-current="step">
+    <span data-journey-number aria-hidden="true">1</span>
+    <div>
+        <strong><?php echo esc_html__( 'Process & workflow assessment', 'zenith-zoho-tools' ); ?></strong>
+        <span class="zenith-zoho-tool__journey-progress" data-journey-progress hidden>
+            <i data-journey-progress-fill></i>
+        </span>
+    </div>
+</li>
+
+<li data-journey-step="1">
+    <span data-journey-number aria-hidden="true">2</span>
+    <div>
+        <strong><?php echo esc_html__( 'Workflow friction', 'zenith-zoho-tools' ); ?></strong>
+        <span class="zenith-zoho-tool__journey-progress" data-journey-progress hidden>
+            <i data-journey-progress-fill></i>
+        </span>
+    </div>
+</li>
+
+<li data-journey-step="2">
+    <span data-journey-number aria-hidden="true">3</span>
+    <div>
+        <strong><?php echo esc_html__( 'Automation readiness', 'zenith-zoho-tools' ); ?></strong>
+        <span class="zenith-zoho-tool__journey-progress" data-journey-progress hidden>
+            <i data-journey-progress-fill></i>
+        </span>
+    </div>
+</li>
+
+<li data-journey-step="3">
+    <span data-journey-number aria-hidden="true">4</span>
+    <div>
+        <strong><?php echo esc_html__( 'Opportunity summary', 'zenith-zoho-tools' ); ?></strong>
+    </div>
+</li>
+						</ol>
+					</div>
+
+					<p class="zenith-zoho-tool__sidebar-note">
+						<?php echo esc_html__( 'Keep passwords, API keys, access tokens and other credentials out of this planner.', 'zenith-zoho-tools' ); ?>
+					</p>
+				</aside>
+
+				<!-- Main assessment workspace -->
+				<div class="zenith-zoho-automation-finder__workspace">
+
+						<!-- Initial description -->
+						<div class="zenith-zoho-automation-finder__panel" data-panel="describe">
+
+
+							<h2 class="zenith-zoho-automation-finder__heading"
+								id="zenith-zoho-automation-heading">
+								<?php echo esc_html__( 'What could you automate?', 'zenith-zoho-tools' ); ?>
+							</h2>
+
+							<p class="zenith-zoho-automation-finder__intro">
+								<?php echo esc_html__( 'Tell us about the repetitive work your team currently does manually.', 'zenith-zoho-tools' ); ?>
+							</p>
+
+							<p class="zenith-zoho-automation-finder__support">
+								<?php echo esc_html__( 'We\'ll identify processes that may be good candidates for Zoho automation.', 'zenith-zoho-tools' ); ?>
+							</p>
+
+							<p class="zenith-zoho-automation-finder__quote">
+								<?php echo esc_html__( 'Describe a repetitive task, process or workflow. We\'ll break it down and identify potential automation opportunities.', 'zenith-zoho-tools' ); ?>
+							</p>
+
+							<form class="zenith-zoho-automation-finder__form" novalidate>
+
+								<div class="zenith-zoho-automation-finder__field">
+									<label class="zenith-zoho-automation-finder__label"
+										for="zenith-zoho-automation-description">
+										<?php echo esc_html__( 'What do you currently do manually?', 'zenith-zoho-tools' ); ?>
+									</label>
+
+									<textarea
+										id="zenith-zoho-automation-description"
+										name="description"
+										class="zenith-zoho-automation-finder__textarea"
+										rows="6"
+										required
+										placeholder="<?php echo esc_attr__( 'When a new lead comes in, someone checks the website form, creates a CRM record, assigns it to a salesperson, sends an email and creates a follow-up task.', 'zenith-zoho-tools' ); ?>"
+									></textarea>
+
+									<p class="zenith-zoho-automation-finder__error"
+										data-error-for="description" hidden></p>
+								</div>
+
+								<div class="zenith-zoho-automation-finder__examples">
+									<p class="zenith-zoho-automation-finder__examples-label"
+										id="zenith-zoho-automation-examples-label">
+										<?php echo esc_html__( 'Examples', 'zenith-zoho-tools' ); ?>
+									</p>
+
+									<ul class="zenith-zoho-automation-finder__example-list">
+										<?php foreach ( $examples as $example ) : ?>
+											<li>
+												<button type="button"
+													class="zenith-zoho-automation-finder__example"
+													data-action="example"
+													data-example="<?php echo esc_attr( $example ); ?>">
+
+
+													<span class="zenith-zoho-automation-finder__example-text">
+														<?php echo esc_html( $example ); ?>
+													</span>
+												</button>
+											</li>
+										<?php endforeach; ?>
+									</ul>
+								</div>
+
+								<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--end">
+									<button type="submit"
+										class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+										data-action="find">
+										<?php echo esc_html__( 'Find Automation Opportunities', 'zenith-zoho-tools' ); ?>
+									</button>
+								</div>
+
+							</form>
+						</div>
+
+						<div class="zenith-zoho-automation-finder__panel"
+    data-panel="questions" hidden>
+
+	<div class="zenith-zoho-tool__assessment-progress"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    data-progress
+>
+    <div class="zenith-zoho-tool__assessment-progress-heading">
+        <p class="zenith-zoho-tool__assessment-progress-kicker">
+            <?php echo esc_html__( 'YOUR ASSESSMENT', 'zenith-zoho-tools' ); ?>
+        </p>
+
+        <p class="zenith-zoho-tool__assessment-step"
+            data-step-label></p>
+    </div>
+
+    <div class="zenith-zoho-tool__assessment-progress-track">
+        <div class="zenith-zoho-tool__assessment-progress-bar"
+            data-progress-bar></div>
+    </div>
+</div>
+
+    <div class="zenith-zoho-automation-finder__questions"
+        data-questions></div>
+
+    <p class="zenith-zoho-automation-finder__error"
+        data-error-for="questions" hidden></p>
+
+    <div class="zenith-zoho-automation-finder__question-actions">
+
+        <div class="zenith-zoho-automation-finder__question-nav">
+            <button type="button"
+                class="zenith-zoho-automation-finder__ghost"
+                data-action="back">
+                <?php echo esc_html__( 'Back', 'zenith-zoho-tools' ); ?>
+            </button>
+
+            <button type="button"
+                class="zenith-zoho-automation-finder__ghost"
+                data-action="skip">
+                <?php echo esc_html__( 'Skip', 'zenith-zoho-tools' ); ?>
+            </button>
+        </div>
+
+        <button type="button"
+            class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+            data-action="continue">
+            <?php echo esc_html__( 'Continue', 'zenith-zoho-tools' ); ?>
+        </button>
+
+    </div>
+
+</div>
+
+						<!-- Assessment results -->
+						<div class="zenith-zoho-automation-finder__panel"
+							data-panel="result" hidden>
+
+							<div aria-live="polite" data-result-live>
+
+								<p class="zenith-zoho-automation-finder__eyebrow">
+									<?php echo esc_html__( 'Your automation opportunities', 'zenith-zoho-tools' ); ?>
+								</p>
+
+								<h2 class="zenith-zoho-automation-finder__heading"
+									id="zenith-zoho-automation-result-heading"
+									tabindex="-1"
+									data-result-heading></h2>
+
+								<p class="zenith-zoho-automation-finder__intro"
+									data-result-support>
+									<?php echo esc_html__( 'These are potential candidates based on what you described. They are not a confirmation that a specific build is already possible.', 'zenith-zoho-tools' ); ?>
+								</p>
+
+								<div class="zenith-zoho-automation-finder__workload"
+									data-result-workload hidden></div>
+
+								<div class="zenith-zoho-automation-finder__notes"
+									data-result-notes hidden></div>
+
+								<div class="zenith-zoho-automation-finder__opportunities"
+									data-result-opportunities></div>
+
+								<div class="zenith-zoho-automation-finder__services"
+									data-result-services hidden></div>
+
+								<p class="zenith-zoho-automation-finder__disclaimer"
+									data-result-disclaimer></p>
+							</div>
+
+							<div class="zenith-consultation" data-consultation-mount></div>
+
+							<div class="zenith-zoho-automation-finder__result-cta-actions">
+
+    <a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+        data-action="book"
+        href="<?php echo esc_url( $booking ); ?>"
+        target="_blank"
+        rel="noopener noreferrer">
+        <?php echo esc_html__( 'Discuss My Automation Opportunities', 'zenith-zoho-tools' ); ?>
+    </a>
+
+    <button type="button"
+        class="zenith-zoho-automation-finder__result-secondary"
+        data-action="restart">
+        <?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
+    </button>
+
+    <a class="zenith-zoho-automation-finder__result-consultancy"
+        href="<?php echo esc_url( $plans ); ?>">
+        <?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
+    </a>
+
+</div>
+						</div>
+
+						<!-- Safe fallback -->
+						<div class="zenith-zoho-automation-finder__panel"
+							data-panel="fallback" hidden>
+
+							<p class="zenith-zoho-automation-finder__intro"
+								data-fallback-message></p>
+
+							<div class="zenith-zoho-automation-finder__actions zenith-zoho-automation-finder__actions--center">
+
+								<a class="zenith-zoho-automation-finder__btn zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+									data-action="book-fallback"
+									href="<?php echo esc_url( $booking ); ?>"
+									target="_blank"
+									rel="noopener noreferrer">
+									<?php echo esc_html__( 'Discuss My Automation Opportunities', 'zenith-zoho-tools' ); ?>
+								</a>
+
+								<button type="button"
+									class="zenith-zoho-automation-finder__link-btn"
+									data-action="restart">
+									<?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
+								</button>
+
+							</div>
+						</div>
+
 					</div>
 				</div>
 			</div>
@@ -255,13 +451,16 @@ class Zenith_Zoho_Automation_Finder {
 			<noscript>
 				<p class="zenith-zoho-automation-finder__noscript">
 					<?php echo esc_html__( 'This assessment needs JavaScript. You can still book a consultation to talk through a manual process.', 'zenith-zoho-tools' ); ?>
-					<a href="<?php echo esc_url( $booking ); ?>"><?php echo esc_html__( 'Discuss My Automation Opportunities →', 'zenith-zoho-tools' ); ?></a>
+					<a href="<?php echo esc_url( $booking ); ?>">
+						<?php echo esc_html__( 'Discuss My Automation Opportunities', 'zenith-zoho-tools' ); ?>
+					</a>
 				</p>
 			</noscript>
 
 			<?php if ( $guide ) : ?>
 				<?php echo $this->render_guide(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the method. ?>
 			<?php endif; ?>
+
 		</section>
 		<?php
 		return ob_get_clean();

@@ -396,7 +396,6 @@ class Zenith_Agent_Mcp_Config {
 				'prompt'    => 'What should the agent be allowed to do?',
 				'type'      => 'multi',
 				'exclusive' => array( 'not_sure' ),
-				'hint'      => 'Read, create, update, and delete are planned as separate permissions.',
 				'options'   => array(
 					array( 'value' => 'read_only', 'label' => 'Read information only' ),
 					array( 'value' => 'read_create', 'label' => 'Read and create records' ),

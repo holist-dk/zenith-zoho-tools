@@ -4,9 +4,9 @@
  */
 
 .zenith-zoho-integration-finder {
-	width: 100%;
-	max-width: 800px;
-	margin: 0 auto 2.5rem;
+    width: min(calc(100% - 40px), 1100px);
+    max-width: 1100px;
+    margin: 2.5rem auto;
 	font-family: var(--zzt-font-body);
 	font-size: 14px;
 	line-height: 1.6;
@@ -154,7 +154,7 @@
 }
 
 .zenith-zoho-integration-finder__actions .zenith-zoho-integration-finder__ghost:first-child {
-	margin-right: auto;
+	margin-right: 0;
 }
 
 .zenith-zoho-integration-finder__ghost,
@@ -466,4 +466,489 @@
 	.zenith-zoho-integration-finder__option {
 		transition: none;
 	}
+}
+
+
+/* =========================================
+   Figma-inspired Integration Finder layout
+========================================= */
+
+/* Section heading */
+
+.zenith-zoho-integration-finder__section-heading {
+    max-width: 680px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.zenith-zoho-integration-finder__section-kicker {
+    margin: 0;
+    color: #a72049;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.zenith-zoho-integration-finder__section-heading h2 {
+    margin: 13px 0 0;
+    color: #17202d;
+    font-family: var(--zzt-font-heading, "Jost", sans-serif);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+.zenith-zoho-integration-finder__section-heading > p:last-child {
+    margin: 15px auto 0;
+    color: #6b7482;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+/* Two-column assessment shell */
+
+.zenith-zoho-integration-finder__shell {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 0;
+    align-items: stretch;
+    overflow: hidden;
+    padding: 0 !important;
+    border: 1px solid #e1d9d1;
+    border-radius: 20px;
+    background: #fff !important;
+    box-shadow: 0 24px 70px rgba(25, 28, 35, 0.09) !important;
+}
+
+.zenith-zoho-integration-finder__panel {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    min-height: 650px;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    padding: 42px 48px 38px;
+}
+
+/* Align main panel headings and copy */
+
+.zenith-zoho-integration-finder__panel > .zenith-zoho-integration-finder__eyebrow,
+.zenith-zoho-integration-finder__panel > .zenith-zoho-integration-finder__heading,
+.zenith-zoho-integration-finder__panel > .zenith-zoho-integration-finder__intro {
+    text-align: left;
+}
+
+.zenith-zoho-integration-finder__panel > .zenith-zoho-integration-finder__intro {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Intro action alignment */
+
+.zenith-zoho-integration-finder__panel[data-panel="intro"] .zenith-zoho-integration-finder__actions--center {
+    align-items: flex-start;
+}
+
+/* Question options */
+
+.zenith-zoho-integration-finder__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.zenith-zoho-integration-finder__option {
+    min-width: 0;
+}
+
+/* Result cards */
+
+.zenith-zoho-integration-finder__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Keep long assessment results aligned to the top */
+
+.zenith-zoho-integration-finder[data-state="result"] .zenith-zoho-integration-finder__panel[data-panel="result"] {
+    justify-content: flex-start;
+}
+
+/* Tablet */
+
+@media (max-width: 1020px) {
+    .zenith-zoho-integration-finder__shell {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .zenith-zoho-integration-finder__panel {
+        padding-inline: 32px;
+    }
+}
+
+/* Smaller screens */
+
+@media (max-width: 800px) {
+    .zenith-zoho-integration-finder__shell {
+        grid-template-columns: 1fr;
+    }
+
+    .zenith-zoho-integration-finder__panel {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 0;
+        border-top: 1px solid #e1d9d1;
+        border-radius: 0 0 18px 18px;
+        padding: 36px 30px;
+    }
+
+    .zenith-zoho-integration-finder__cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .zenith-zoho-integration-finder {
+        width: min(calc(100% - 24px), 520px);
+    }
+
+    .zenith-zoho-integration-finder__section-heading h2 {
+        font-size: 32px;
+    }
+
+    .zenith-zoho-integration-finder__panel {
+        padding: 30px 20px;
+    }
+
+    .zenith-zoho-integration-finder__options,
+    .zenith-zoho-integration-finder__facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Integration Finder final result buttons */
+
+.zenith-zoho-integration-finder__cta-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.25fr);
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.zenith-zoho-integration-finder__cta-actions > a,
+.zenith-zoho-integration-finder__cta-actions > button {
+    display: inline-flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    border: 1px solid #a72049;
+    border-radius: 8px;
+    font-family: var(--zzt-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Burgundy booking and consultancy buttons */
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-tool__btn--primary,
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-integration-finder__cta-consultancy {
+    background: #a72049;
+    color: #fff;
+}
+
+/* White restart button */
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-integration-finder__cta-secondary {
+    background: #fff;
+    border-color: #e2e8f0;
+    color: #171717;
+}
+
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-tool__btn--primary:hover,
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-integration-finder__cta-consultancy:hover {
+    background: #8e1b3e;
+    color: #fff;
+}
+
+.zenith-zoho-integration-finder__cta-actions .zenith-zoho-integration-finder__cta-secondary:hover {
+    background: #fff;
+    border-color: #a72049;
+    color: #171717;
+}
+
+@media (max-width: 420px) {
+    .zenith-zoho-integration-finder__cta-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Spacing between assessment results and consultation */
+.zenith-zoho-integration-finder__panel[data-panel="result"] [data-result] {
+    margin-bottom: 32px;
+}
+
+/* Space between the consultation explanation and readiness message */
+.zenith-zoho-integration-finder__cta > .zenith-zoho-integration-finder__hint {
+    margin-bottom: 20px;
+}
+
+.zenith-zoho-integration-finder .zenith-consultation {
+    margin-top: 20px;
+}
+
+/* =========================================
+   Integration Finder — centred, separate-card layout
+========================================= */
+
+/* Centre and widen the entire tool */
+.zenith-zoho-integration-finder {
+    width: min(calc(100% - 48px), 1280px);
+    max-width: 1280px;
+    margin: 2.5rem auto;
+}
+
+/* Separate sidebar and assessment workspace */
+.zenith-zoho-integration-finder__shell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+    overflow: visible;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Left sidebar — fixed desktop height */
+.zenith-zoho-integration-finder__sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    height: 590px;
+    min-height: 590px;
+    max-height: 590px;
+    border: 1px solid #e1d9d1;
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(25, 28, 35, 0.09);
+    overflow: hidden;
+}
+
+/* Right workspace — flexible height */
+.zenith-zoho-integration-finder__panel {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    height: auto;
+    min-height: 590px;
+    margin: 0;
+    border: 1px solid #e1d9d1;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(25, 28, 35, 0.09);
+    padding: 48px;
+    overflow: visible;
+}
+
+/* Keep longer assessment results aligned to the top */
+.zenith-zoho-integration-finder[data-state="result"]
+.zenith-zoho-integration-finder__panel[data-panel="result"] {
+    justify-content: flex-start;
+}
+
+/* Tablet layout */
+@media (max-width: 820px) {
+    .zenith-zoho-integration-finder__shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .zenith-zoho-integration-finder__sidebar {
+        grid-column: 1;
+        grid-row: 1;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        border-radius: 20px;
+    }
+
+    .zenith-zoho-integration-finder__panel {
+        grid-column: 1;
+        grid-row: 2;
+        height: auto;
+        min-height: 0;
+        border-radius: 20px;
+        padding: 36px 30px;
+    }
+
+    .zenith-zoho-integration-finder__cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .zenith-zoho-integration-finder {
+        width: min(calc(100% - 24px), 520px);
+        margin: 1.25rem auto;
+    }
+
+    .zenith-zoho-integration-finder__panel {
+        padding: 30px 20px;
+    }
+
+    .zenith-zoho-integration-finder__options,
+    .zenith-zoho-integration-finder__facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   Integration Finder — content fade transition
+========================================= */
+
+@keyframes zenith-integration-content-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.zenith-zoho-integration-finder .zenith-if-fade-in {
+    animation: zenith-integration-content-fade 450ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zenith-zoho-integration-finder .zenith-if-fade-in {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   Integration Finder — intro submit button
+========================================= */
+
+.zenith-zoho-integration-finder__panel[data-panel="intro"]
+.zenith-zoho-integration-finder__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.zenith-zoho-integration-finder__panel[data-panel="intro"]
+.zenith-zoho-tool__btn--primary {
+    align-self: flex-start;
+    box-shadow: 4px 4px 0 rgba(23, 29, 41, 0.13);
+    transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.zenith-zoho-integration-finder__panel[data-panel="intro"]
+.zenith-zoho-tool__btn--primary:hover {
+    transform: translate(-1px, -1px);
+    background: #8e1b3e;
+    box-shadow: 5px 5px 0 rgba(23, 29, 41, 0.16);
+}
+
+.zenith-zoho-integration-finder__time-note {
+    margin: 0;
+    color: #8a8a8a;
+    font-size: 11px;
+    text-align: left;
+}
+
+/* Integration Finder — match Health Check question navigation */
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+}
+
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions > .zenith-zoho-integration-finder__ghost {
+    padding: 7px 0;
+}
+
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions > .zenith-zoho-tool__btn {
+    width: auto;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 640px) {
+    .zenith-zoho-integration-finder__panel[data-panel="question"]
+    .zenith-zoho-integration-finder__actions {
+        gap: 12px;
+    }
+}
+
+/* Push Continue to the far right without moving Back or Skip */
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions > [data-action="continue"] {
+    margin-left: auto;
+    width: auto;
+    flex: 0 0 auto;
+}
+
+/* Integration Finder — question navigation */
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    margin-top: 32px;
+    border-top: 1px solid #eeeae6;
+    padding-top: 22px;
+}
+
+/* Back and Skip — compact text buttons */
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions > .zenith-zoho-integration-finder__ghost {
+    padding: 7px 0;
+}
+
+/* Continue — right aligned with Health Check shadow */
+.zenith-zoho-integration-finder__panel[data-panel="question"]
+.zenith-zoho-integration-finder__actions > [data-action="continue"] {
+    width: auto;
+    flex: 0 0 auto;
+    margin-left: auto;
+    box-shadow: 4px 4px 0 rgba(23, 29, 41, 0.13);
+}
+
+@media (max-width: 640px) {
+    .zenith-zoho-integration-finder__panel[data-panel="question"]
+    .zenith-zoho-integration-finder__actions {
+        gap: 12px;
+    }
 }

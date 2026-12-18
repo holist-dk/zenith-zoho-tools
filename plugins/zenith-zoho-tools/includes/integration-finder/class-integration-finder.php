@@ -84,12 +84,13 @@ class Zenith_Zoho_Integration_Finder {
 				'analyticsEvents'     => Zenith_Integration_Finder_Config::analytics_events(),
 				'loadingMessages'     => Zenith_Integration_Finder_Config::loading_messages(),
 				'i18n'                => array(
-					'find'            => __( 'Find Integration Options →', 'zenith-zoho-tools' ),
+					'find'            => __( 'Find Integration Options', 'zenith-zoho-tools' ),
 					'continue'        => __( 'Continue', 'zenith-zoho-tools' ),
 					'analyze'         => __( 'Analyze Integration', 'zenith-zoho-tools' ),
 					'back'            => __( 'Back', 'zenith-zoho-tools' ),
 					'skip'            => __( 'Skip', 'zenith-zoho-tools' ),
 					'progress'        => __( 'A few more details', 'zenith-zoho-tools' ),
+					'stepOf'          => __( 'Question %1$s of %2$s', 'zenith-zoho-tools' ),
 					'loading'         => __( 'Reviewing your integration requirements...', 'zenith-zoho-tools' ),
 					'errorTitle'      => __( 'We couldn\'t complete the assessment.', 'zenith-zoho-tools' ),
 					'errorBody'       => __( 'Your information has not been lost. Please try again.', 'zenith-zoho-tools' ),
@@ -126,7 +127,87 @@ class Zenith_Zoho_Integration_Finder {
 		ob_start();
 		?>
 		<section class="zenith-zoho-integration-finder zenith-zoho-tool" id="zenith-zoho-integration-finder" aria-labelledby="zenith-zoho-integration-heading" data-state="intro">
-			<div class="zenith-zoho-integration-finder__shell zenith-zoho-tool__shell">
+		<div class="zenith-zoho-integration-finder__shell zenith-zoho-tool__shell">
+			
+<aside class="zenith-zoho-tool__sidebar zenith-zoho-integration-finder__sidebar">
+
+    <div class="zenith-zoho-tool__sidebar-content zenith-zoho-integration-finder__sidebar-content zenith-zoho-integration-finder__sidebar-intro">
+
+        <span class="zenith-zoho-tool__sidebar-icon zenith-zoho-integration-finder__sidebar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22v-5"/>
+                <path d="M9 8V2"/>
+                <path d="M15 8V2"/>
+                <path d="M4 8h16v4a8 8 0 0 1-16 0V8Z"/>
+            </svg>
+        </span>
+
+        <h3><?php echo esc_html__( 'Zoho Integration Finder', 'zenith-zoho-tools' ); ?></h3>
+
+        <p class="zenith-zoho-tool__sidebar-description zenith-zoho-integration-finder__sidebar-description">
+            <?php echo esc_html__( 'Explore how your business applications can share data and work together.', 'zenith-zoho-tools' ); ?>
+        </p>
+
+        <p class="zenith-zoho-tool__journey-kicker zenith-zoho-integration-finder__steps-kicker">
+            YOUR INTEGRATION JOURNEY
+        </p>
+
+        <ol class="zenith-zoho-tool__journey-list">
+            <li class="is-active" data-journey-step="0">
+                <span data-journey-number>1</span>
+                <div>
+                    <strong>Systems & applications</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="1">
+                <span data-journey-number>2</span>
+                <div>
+                    <strong>Data flow & direction</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="2">
+                <span data-journey-number>3</span>
+                <div>
+                    <strong>Integration requirements</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+
+            <li data-journey-step="3">
+                <span data-journey-number>4</span>
+                <div>
+                    <strong>Recommended approach</strong>
+                    <div class="zenith-zoho-tool__journey-progress"
+                         data-journey-progress hidden>
+                        <i data-journey-progress-fill></i>
+                    </div>
+                </div>
+            </li>
+        </ol>
+
+    </div>
+
+    <p class="zenith-zoho-tool__sidebar-note zenith-zoho-integration-finder__privacy-note">
+        <?php echo esc_html__( 'Keep passwords, API keys, access tokens and other credentials out of this assessment.', 'zenith-zoho-tools' ); ?>
+    </p>
+
+</aside>
+
 				<div class="zenith-zoho-integration-finder__panel" data-panel="intro">
 					<p class="zenith-zoho-integration-finder__eyebrow"><?php echo esc_html__( 'Zoho Integration Finder', 'zenith-zoho-tools' ); ?></p>
 					<h1 class="zenith-zoho-integration-finder__heading" id="zenith-zoho-integration-heading">
@@ -165,11 +246,15 @@ class Zenith_Zoho_Integration_Finder {
 								><?php echo esc_html( $example['label'] ); ?></button>
 							<?php endforeach; ?>
 						</div>
-						<div class="zenith-zoho-integration-finder__actions zenith-zoho-integration-finder__actions--center">
-							<button type="submit" class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="find">
-								<?php echo esc_html__( 'Find Integration Options →', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
+						<div class="zenith-zoho-integration-finder__actions">
+    <button type="submit"
+            class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary">
+        <?php echo esc_html__( 'Find Integration Options', 'zenith-zoho-tools' ); ?>
+    </button>
+	<p class="zenith-zoho-integration-finder__time-note">
+    <?php echo esc_html__( 'Takes approximately 60 seconds', 'zenith-zoho-tools' ); ?>
+</p>
+</div>
 					</form>
 				</div>
 
@@ -183,8 +268,30 @@ class Zenith_Zoho_Integration_Finder {
 				</div>
 
 				<div class="zenith-zoho-integration-finder__panel" data-panel="question" hidden>
-					<p class="zenith-zoho-integration-finder__step" data-step-label><?php echo esc_html__( 'A few more details', 'zenith-zoho-tools' ); ?></p>
-					<div class="zenith-zoho-integration-finder__questions" data-questions></div>
+
+    <div class="zenith-zoho-tool__assessment-progress"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        data-progress
+    >
+        <div class="zenith-zoho-tool__assessment-progress-heading">
+            <p class="zenith-zoho-tool__assessment-progress-kicker">
+                YOUR ASSESSMENT
+            </p>
+
+            <p class="zenith-zoho-tool__assessment-step"
+                data-step-label></p>
+        </div>
+
+        <div class="zenith-zoho-tool__assessment-progress-track">
+            <div class="zenith-zoho-tool__assessment-progress-bar"
+                data-progress-bar></div>
+        </div>
+    </div>
+
+    <div class="zenith-zoho-integration-finder__questions" data-questions></div>
 					<p class="zenith-zoho-integration-finder__error" data-error-for="question" hidden role="alert"></p>
 					<div class="zenith-zoho-integration-finder__actions">
 						<button type="button" class="zenith-zoho-integration-finder__ghost" data-action="back">
@@ -214,17 +321,29 @@ class Zenith_Zoho_Integration_Finder {
 						<p class="zenith-zoho-integration-finder__hint">
 							<?php echo esc_html__( 'Have Zenith review the integration requirements and discuss the appropriate implementation approach.', 'zenith-zoho-tools' ); ?>
 						</p>
-						<div class="zenith-zoho-integration-finder__actions zenith-zoho-integration-finder__actions--center">
-							<a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary" data-action="book" href="<?php echo esc_url( $booking ); ?>" target="_blank" rel="noopener noreferrer">
-								<?php echo esc_html__( 'Discuss My Integration →', 'zenith-zoho-tools' ); ?>
-							</a>
-							<a class="zenith-zoho-integration-finder__secondary-link" href="<?php echo esc_url( $plans ); ?>">
-								<?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
-							</a>
-							<button type="button" class="zenith-zoho-integration-finder__link-btn" data-action="restart">
-								<?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
-							</button>
-						</div>
+						<div class="zenith-consultation" data-consultation-mount></div>
+						<div class="zenith-zoho-integration-finder__cta-actions">
+
+    <a class="zenith-zoho-tool__btn zenith-zoho-tool__btn--primary"
+       data-action="book"
+       href="<?php echo esc_url( $booking ); ?>"
+       target="_blank"
+       rel="noopener noreferrer">
+        <?php echo esc_html__( 'Discuss My Integration', 'zenith-zoho-tools' ); ?>
+    </a>
+
+    <button type="button"
+            class="zenith-zoho-integration-finder__cta-secondary"
+            data-action="restart">
+        <?php echo esc_html__( 'Start Again', 'zenith-zoho-tools' ); ?>
+    </button>
+
+    <a class="zenith-zoho-integration-finder__cta-consultancy"
+       href="<?php echo esc_url( $plans ); ?>">
+        <?php echo esc_html__( 'View Zoho Consultancy Plans', 'zenith-zoho-tools' ); ?>
+    </a>
+
+</div>
 					</div>
 					<p class="zenith-zoho-integration-finder__disclaimer">
 						<?php echo esc_html( Zenith_Integration_Finder_Config::disclaimer() ); ?>
@@ -247,19 +366,6 @@ class Zenith_Zoho_Integration_Finder {
 						</button>
 					</div>
 				</div>
-			</div>
-
-			<div class="zenith-zoho-integration-finder__seo">
-				<h2><?php echo esc_html__( 'Connect Zoho With the Tools Your Business Already Uses', 'zenith-zoho-tools' ); ?></h2>
-				<p>
-					<?php echo esc_html__( 'Businesses often rely on several systems for CRM, accounting, ecommerce, marketing, customer support, payments, and internal operations. Keeping these systems aligned can involve native integrations, workflows, APIs, webhooks, or custom development.', 'zenith-zoho-tools' ); ?>
-				</p>
-				<p>
-					<?php echo esc_html__( 'Zenith Innovations helps businesses design and implement Zoho integrations based on their processes, systems, and data requirements.', 'zenith-zoho-tools' ); ?>
-				</p>
-				<p>
-					<?php echo esc_html__( 'A Zoho CRM integration or Zoho Books integration might use Zoho Flow, a Deluge function, or a Zoho API integration. The useful path depends on the process — CRM integration, business automation, or a wider API integration — and should be validated before development.', 'zenith-zoho-tools' ); ?>
-				</p>
 			</div>
 		</section>
 		<?php

@@ -24,7 +24,8 @@
 		answers: {},
 		questions: [],
 		index: 0,
-		result: null
+		result: null,
+		questionHasRendered: false
 	};
 
 	var panels = {
@@ -42,9 +43,10 @@
 	init();
 
 	function init() {
-		root.addEventListener('click', onClick);
-		root.addEventListener('change', onChange);
-	}
+    root.addEventListener('click', onClick);
+    root.addEventListener('change', onChange);
+    updateJourney(0);
+}
 
 	function onClick(event) {
 		var target = event.target.closest('[data-action]');
@@ -56,6 +58,10 @@
 			start();
 		} else if (action === 'continue') {
 			onContinue();
+		} else if (action === 'back') {
+    		onBack();
+		} else if (action === 'skip') {
+    		onSkip();
 		} else if (action === 'restart') {
 			restart();
 		} else if (action === 'book' || action === 'book-fallback') {
@@ -95,7 +101,9 @@
 		state.answers = {};
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
 		state.questions = buildQuestionFlow(cfg.questions || []);
+		updateJourney(0);
 		track('started');
 		showPanel('questions');
 		renderCurrentQuestion();
@@ -171,6 +179,57 @@
 		submitAssessment();
 	}
 
+	function onBack() {
+    clearError('questions');
+
+    if (state.index <= 0) {
+        showPanel('intro');
+
+        var startButton = root.querySelector('[data-action="start"]');
+        if (startButton) {
+            startButton.focus();
+        }
+
+        return;
+    }
+
+    state.index -= 1;
+    renderCurrentQuestion();
+}
+
+function onSkip() {
+    clearError('questions');
+
+    var question = state.questions[state.index];
+
+    if (!question) {
+        submitAssessment();
+        return;
+    }
+
+    state.answers[question.id] = null;
+
+    track('question_answered', {
+        question: question.id,
+        skipped: true
+    });
+
+    // Preserve the adaptive flow when the products question is skipped.
+    if (question.id === 'products') {
+        rebuildFlowAfterProducts();
+        renderCurrentQuestion();
+        return;
+    }
+
+    if (state.index < state.questions.length - 1) {
+        state.index += 1;
+        renderCurrentQuestion();
+        return;
+    }
+
+    submitAssessment();
+}
+
 	function isValidAnswer(question, answer) {
 		if (question.type === 'multi') {
 			return Array.isArray(answer) && answer.length > 0;
@@ -195,6 +254,8 @@
 		if (!question || !questionsMount) {
 			return;
 		}
+
+		updateJourney(journeyStepForQuestion(question), false, question);
 
 		var total = state.questions.length;
 		var current = state.index + 1;
@@ -235,8 +296,13 @@
 
 		questionsMount.innerHTML = html;
 
-		// Restore previous answer if revisiting.
-		restoreAnswer(question);
+if (state.questionHasRendered) {
+    animateStage(questionsMount);
+}
+state.questionHasRendered = true;
+
+// Restore previous answer if revisiting.
+restoreAnswer(question);
 
 		var firstInput = questionsMount.querySelector('input');
 		if (firstInput) {
@@ -276,6 +342,87 @@
 		}
 	}
 
+	function journeyStepForQuestion(question) {
+    var stages = {
+        products: 0,
+        duration: 0,
+        crm_usage: 0,
+
+        automation: 1,
+        data_quality: 2,
+        integrations: 3,
+        reporting: 4,
+        adoption: 5,
+        challenge: 6
+    };
+
+    if (!question || !question.id) {
+        return 0;
+    }
+
+    return Object.prototype.hasOwnProperty.call(stages, question.id)
+        ? stages[question.id]
+        : 0;
+}
+
+function updateJourney(activeStep, allComplete, currentQuestion) {
+    var steps = root.querySelectorAll('[data-journey-step]');
+
+    steps.forEach(function (item) {
+        var index = parseInt(item.getAttribute('data-journey-step'), 10);
+
+        if (isNaN(index)) {
+            return;
+        }
+
+        var stageQuestions = state.questions.filter(function (question) {
+            return journeyStepForQuestion(question) === index;
+        });
+
+        var complete = Boolean(allComplete) || index < activeStep;
+        var active = !allComplete && index === activeStep;
+
+        var number = item.querySelector('[data-journey-number]');
+        var progressTrack = item.querySelector('[data-journey-progress]');
+        var progressFill = item.querySelector('[data-journey-progress-fill]');
+
+        var percentage = 0;
+
+        if (complete) {
+            percentage = 100;
+        } else if (active && currentQuestion && stageQuestions.length) {
+            var cardIndex = stageQuestions.findIndex(function (question) {
+                return question.id === currentQuestion.id;
+            });
+
+            if (cardIndex !== -1) {
+                percentage = ((cardIndex + 1) / stageQuestions.length) * 100;
+            }
+        }
+
+        if (progressTrack) {
+            progressTrack.hidden = stageQuestions.length < 2;
+        }
+
+        if (progressFill) {
+            progressFill.style.width = percentage + '%';
+        }
+
+        item.classList.toggle('is-active', active);
+        item.classList.toggle('is-complete', complete);
+
+        if (number) {
+            number.textContent = complete ? '✓' : String(index + 1);
+        }
+
+        if (active) {
+            item.setAttribute('aria-current', 'step');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+    });
+}
+
 	function updateProgress(current, total) {
 		var pct = Math.round((current / Math.max(1, total)) * 100);
 		if (progressBar) {
@@ -288,6 +435,7 @@
 	}
 
 	function submitAssessment() {
+		updateJourney(6);
 		setLoading(true);
 		requestAssessment(state.answers)
 			.then(function (data) {
@@ -303,64 +451,176 @@
 	}
 
 	function showResult(data) {
-		state.result = data;
-		track('completed', { health_level: data.health_level });
-		track('result_viewed', { health_level: data.health_level });
+	state.result = data;
 
-		var levelEl = root.querySelector('[data-result-level]');
-		var summaryEl = root.querySelector('[data-result-summary]');
-		var dimsEl = root.querySelector('[data-result-dimensions]');
-		var oppEl = root.querySelector('[data-result-opportunities]');
-		var discEl = root.querySelector('[data-result-disclaimer]');
+	updateJourney(6, true);
 
-		if (levelEl) {
-			levelEl.textContent = data.health_label || formatLevel(data.health_level);
-		}
-		if (summaryEl) {
-			summaryEl.textContent = data.summary || '';
-		}
-		if (discEl) {
-			discEl.textContent = data.disclaimer || ((cfg.i18n && cfg.i18n.disclaimer) || '');
-		}
-		if (window.ZenithConsultation) {
-			window.ZenithConsultation.present(root, data.consultation);
-		}
+	track('completed', { health_level: data.health_level });
+	track('result_viewed', { health_level: data.health_level });
 
-		if (dimsEl) {
-			dimsEl.innerHTML = '';
-			var dims = data.dimensions || {};
-			var labels = data.dimension_labels || {};
-			Object.keys(dimLabels).forEach(function (key) {
-				if (typeof dims[key] === 'undefined') {
-					return;
-				}
-				var score = Number(dims[key]) || 0;
-				var row = document.createElement('div');
-				row.className = 'zenith-zoho-health-check__dim-row';
-				row.innerHTML =
-					'<div class="zenith-zoho-health-check__dim-name">' + escapeHtml(dimLabels[key]) + '</div>' +
-					'<div class="zenith-zoho-health-check__dim-bar-track" role="img" aria-label="' +
-					escapeAttr(dimLabels[key] + ' ' + score + ' out of 100') + '">' +
-					'<div class="zenith-zoho-health-check__dim-bar-fill" style="width:' + score + '%"></div></div>' +
-					'<div class="zenith-zoho-health-check__dim-status">' + escapeHtml(labels[key] || statusForScore(score)) + '</div>';
-				dimsEl.appendChild(row);
-			});
-		}
+	var headingEl = root.querySelector('[data-result-heading]');
+	var focusEl = root.querySelector('[data-result-focus]');
+	var dimsEl = root.querySelector('[data-result-dimensions]');
+	var oppEl = root.querySelector('[data-result-opportunities]');
+	var discEl = root.querySelector('[data-result-disclaimer]');
 
-		if (oppEl) {
-			oppEl.innerHTML = '';
-			(data.opportunities || []).forEach(function (opp) {
-				var li = document.createElement('li');
-				li.className = 'zenith-zoho-health-check__opportunity-item';
-				li.innerHTML =
-					'<p class="zenith-zoho-health-check__opportunity-title">' + escapeHtml(opp.title || '') + '</p>' +
-					'<p class="zenith-zoho-health-check__opportunity-desc">' + escapeHtml(opp.description || '') + '</p>';
-				oppEl.appendChild(li);
-			});
-		}
+	var headingCopy = {
+		strong: 'Your Zoho setup is in a strong position.',
+		stable: 'Your setup has a solid base — with room to perform better.',
+		needs_attention: 'Your setup is working, but some areas need attention.',
+		priority_review: 'Your Zoho setup would benefit from a focused review.'
+	};
 
-		showPanel('result');
+	var areaNames = {
+		configuration: 'Configuration',
+		automation: 'Automation',
+		data_quality: 'Data quality',
+		integrations: 'Integrations',
+		reporting: 'Reporting',
+		adoption: 'Adoption',
+		scalability: 'Scalability'
+	};
+
+	var focusNames = {
+		configuration: 'system configuration',
+		automation: 'automation consistency',
+		data_quality: 'data quality',
+		integrations: 'integration reliability',
+		reporting: 'reporting visibility',
+		adoption: 'team adoption',
+		scalability: 'scalability'
+	};
+
+	var opportunities = (data.opportunities || []).slice(0, 3);
+
+if (opportunities.length < 3 && data.dimensions) {
+    var includedKeys = opportunities.map(function (opp) {
+        return opp.key;
+    });
+
+    var remainingKeys = Object.keys(data.dimensions).filter(function (key) {
+        return Object.prototype.hasOwnProperty.call(areaNames, key) &&
+            includedKeys.indexOf(key) === -1;
+    });
+
+    remainingKeys.sort(function (a, b) {
+        return (Number(data.dimensions[b]) || 0) -
+            (Number(data.dimensions[a]) || 0);
+    });
+
+    while (opportunities.length < 3 && remainingKeys.length) {
+        var key = remainingKeys.shift();
+
+        opportunities.push({
+            key: key,
+            title: areaNames[key]
+        });
+    }
+}
+
+	if (headingEl) {
+		headingEl.textContent = headingCopy[data.health_level] || headingCopy.stable;
 	}
+
+	if (focusEl && opportunities.length) {
+		var focusAreas = opportunities.map(function (opp) {
+			return focusNames[opp.key] || areaNames[opp.key] || 'your Zoho setup';
+		});
+
+		var focusText = focusAreas.length === 1
+			? focusAreas[0]
+			: focusAreas.length === 2
+				? focusAreas[0] + ' and ' + focusAreas[1]
+				: focusAreas.slice(0, -1).join(', ') + ', and ' + focusAreas[focusAreas.length - 1];
+
+		focusEl.textContent =
+			'Based on your answers, focus first on ' + focusText +
+			'. A structured review could uncover several quick wins.';
+	}
+
+	if (dimsEl) {
+	dimsEl.innerHTML = '';
+
+	var dims = data.dimensions || {};
+	var labels = data.dimension_labels || {};
+
+	Object.keys(dimLabels).forEach(function (key) {
+		if (typeof dims[key] === 'undefined') {
+			return;
+		}
+
+		var score = Number(dims[key]) || 0;
+		var row = document.createElement('div');
+
+		row.className = 'zenith-zoho-health-check__dim-row';
+
+		row.innerHTML =
+			'<div class="zenith-zoho-health-check__dim-name">' +
+				escapeHtml(dimLabels[key]) +
+			'</div>' +
+			'<div class="zenith-zoho-health-check__dim-bar-track" role="img" aria-label="' +
+				escapeAttr(dimLabels[key] + ' ' + score + ' out of 100') + '">' +
+				'<div class="zenith-zoho-health-check__dim-bar-fill" style="width:' +
+					score + '%"></div>' +
+			'</div>' +
+			'<div class="zenith-zoho-health-check__dim-status">' +
+				escapeHtml(labels[key] || statusForScore(score)) +
+			'</div>';
+
+		dimsEl.appendChild(row);
+	});
+}
+
+	if (oppEl) {
+		oppEl.innerHTML = '';
+
+		opportunities.forEach(function (opp, index) {
+			var key = opp.key || '';
+			var score = data.dimensions &&
+				typeof data.dimensions[key] !== 'undefined'
+					? Number(data.dimensions[key])
+					: 0;
+
+			var status = score >= 80
+    ? 'Strong'
+    : score >= 65
+        ? 'Opportunity'
+        : 'Review';
+
+			var card = document.createElement('article');
+			card.className = 'zenith-zoho-health-check__opportunity-card';
+
+			var number = document.createElement('span');
+			number.className = 'zenith-zoho-health-check__opportunity-number';
+			number.textContent = String(index + 1);
+
+			var title = document.createElement('h3');
+			title.className = 'zenith-zoho-health-check__opportunity-name';
+			title.textContent = areaNames[key] || opp.title || 'Improvement area';
+
+			var statusEl = document.createElement('span');
+			statusEl.className = 'zenith-zoho-health-check__opportunity-status';
+			statusEl.textContent = status;
+
+			card.appendChild(number);
+			card.appendChild(title);
+			card.appendChild(statusEl);
+
+			oppEl.appendChild(card);
+		});
+	}
+
+	if (discEl) {
+		discEl.textContent = data.disclaimer || '';
+	}
+
+	// Preserve the existing consultation reference and booking integration.
+	if (window.ZenithConsultation) {
+		window.ZenithConsultation.present(root, data.consultation);
+	}
+
+	showPanel('result');
+}
 
 	function statusForScore(score) {
 		if (score >= 80) return 'Strong';
@@ -393,9 +653,24 @@
 		state.questions = [];
 		state.index = 0;
 		state.result = null;
+		state.questionHasRendered = false;
+		updateJourney(0);
 		clearError('questions');
 		showPanel('intro');
 	}
+
+function animateStage(element) {
+    if (!element) {
+        return;
+    }
+
+    element.classList.remove('zenith-health-fade-in');
+
+    // Restart the animation.
+    void element.offsetWidth;
+
+    element.classList.add('zenith-health-fade-in');
+}
 
 	function showPanel(name) {
 		Object.keys(panels).forEach(function (key) {
@@ -403,6 +678,7 @@
 			panels[key].hidden = key !== name;
 		});
 		root.setAttribute('data-state', name);
+		animateStage(panels[name]);
 	}
 
 	function setLoading(isLoading) {
