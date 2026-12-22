@@ -1156,3 +1156,80 @@
     font-size: 11px;
     text-align: left;
 }
+
+/* =========================================
+   Automation Finder — final styling corrections
+========================================= */
+
+/* Keep example text dark when hovered */
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__example:hover {
+    color: var(--zzaf-ink) !important;
+    border-color: #cbd5e1;
+    background: #fff;
+}
+
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__example:hover .zenith-zoho-automation-finder__example-text {
+    color: var(--zzaf-ink) !important;
+}
+
+/* Keep all three result buttons in one row */
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-cta-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(104px, 0.65fr) minmax(0, 1.2fr);
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-cta-actions > a,
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-cta-actions > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 6px;
+    font-family: var(--zzaf-font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+/* Start Again — retain neutral styling on hover */
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-secondary:hover {
+    background: #fff !important;
+    border-color: #e5ded6 !important;
+    color: #252832 !important;
+}
+
+/* Keep consultancy button maroon with white text */
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-consultancy {
+    background: #a72049;
+    border: 1px solid #a72049;
+    color: #fff;
+}
+
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-consultancy:hover {
+    background: #8e1b3e;
+    border-color: #8e1b3e;
+    color: #fff;
+}
+
+/* Add separation before Zenith services */
+.zenith-zoho-automation-finder .zenith-zoho-automation-finder__services {
+    margin-top: 24px;
+}
+
+/* Stack result buttons on smaller screens */
+@media (max-width: 640px) {
+    .zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-cta-actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+}
