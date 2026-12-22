@@ -40,12 +40,18 @@ class Zenith_Zoho_Agent_Mcp_Planner {
 	 * Register assets and enqueue them when the shortcode is present.
 	 */
 	public function register_assets() {
-		wp_register_style(
-			'zenith-zoho-agent-mcp-planner',
-			ZENITH_ZOHO_TOOLS_URL . 'assets/css/zoho-agent-mcp-planner.css',
-			array( 'zenith-zoho-tools-shared' ),
-			ZENITH_ZOHO_TOOLS_VERSION
-		);
+		$style_path = ZENITH_ZOHO_TOOLS_PATH . 'assets/css/zoho-agent-mcp-planner.css';
+
+$style_version = file_exists( $style_path )
+    ? (string) filemtime( $style_path )
+    : ZENITH_ZOHO_TOOLS_VERSION;
+
+wp_register_style(
+    'zenith-zoho-agent-mcp-planner',
+    ZENITH_ZOHO_TOOLS_URL . 'assets/css/zoho-agent-mcp-planner.css',
+    array( 'zenith-zoho-tools-shared' ),
+    $style_version
+);
 
 		wp_register_script(
 			'zenith-zoho-agent-mcp-planner',

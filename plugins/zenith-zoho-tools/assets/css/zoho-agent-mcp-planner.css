@@ -582,14 +582,14 @@
     letter-spacing: 0.15em;
 }
 
-.zenith-zoho-agent-mcp-planner__section-heading h2 {
-    margin: 13px 0 0;
-    color: #17202d;
+.zenith-zoho-agent-mcp-planner h1.zenith-zoho-agent-mcp-planner__heading {
+    margin: 0 0 0.75rem;
     font-family: var(--zzt-font-heading, "Jost", sans-serif);
-    font-size: clamp(32px, 4vw, 44px);
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
+    font-weight: 700;
+    font-size: clamp(24px, 2.5vw, 32px) !important;
+    line-height: 1.25 !important;
+    color: var(--zzt-ink);
+    text-align: center;
 }
 
 .zenith-zoho-agent-mcp-planner__section-heading > p:last-child {
