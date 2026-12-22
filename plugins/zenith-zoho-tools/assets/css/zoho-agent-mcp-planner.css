@@ -1141,3 +1141,16 @@
         white-space: normal;
     }
 }
+
+/* Align the time note with the intro button */
+.zenith-zoho-agent-mcp-planner .zenith-zoho-agent-mcp-planner__panel[data-panel="intro"] .zenith-zoho-agent-mcp-planner__actions--center {
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.zenith-zoho-agent-mcp-planner .zenith-zoho-agent-mcp-planner__time-note {
+    align-self: flex-start;
+    width: auto;
+    margin: 0;
+    text-align: left;
+}
