@@ -952,3 +952,68 @@
         gap: 12px;
     }
 }
+
+/* =========================================
+   Integration Finder — intro button alignment
+========================================= */
+
+.zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="intro"] .zenith-zoho-integration-finder__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0;
+    width: 100%;
+}
+
+.zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="intro"] .zenith-zoho-integration-finder__time-note {
+    align-self: flex-start;
+    width: auto;
+    margin: 8px 0 0;
+    text-align: left;
+}
+
+/* =========================================
+   Integration Finder — question navigation
+========================================= */
+
+.zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="question"] .zenith-zoho-integration-finder__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    margin-top: 32px;
+    border-top: 1px solid #eeeae6;
+    padding-top: 22px;
+}
+
+/* Back and Skip — left aligned */
+.zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="question"] .zenith-zoho-integration-finder__actions > .zenith-zoho-integration-finder__ghost {
+    flex: 0 0 auto;
+    margin-right: 0;
+    padding: 7px 0;
+}
+
+/* Continue — right aligned */
+.zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="question"] .zenith-zoho-integration-finder__actions > [data-action="continue"] {
+    width: auto;
+    flex: 0 0 auto;
+    margin-left: auto;
+    box-shadow: 4px 4px 0 rgba(23, 29, 41, 0.13);
+}
+
+/* Mobile navigation */
+@media (max-width: 640px) {
+    .zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="question"] .zenith-zoho-integration-finder__actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .zenith-zoho-integration-finder .zenith-zoho-integration-finder__panel[data-panel="question"] .zenith-zoho-integration-finder__actions > [data-action="continue"] {
+        margin-left: 0;
+        align-self: flex-start;
+    }
+}

@@ -476,3 +476,12 @@
         transition: none;
     }
 }
+
+/* =========================================
+   Shared — neutral Back and Skip hover
+   Applies to all Zenith tools.
+========================================= */
+
+.zenith-zoho-tool [class*="__ghost"]:hover {
+    color: var(--zzt-slate) !important;
+}
