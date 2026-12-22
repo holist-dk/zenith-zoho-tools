@@ -1065,12 +1065,11 @@
    Vertically center Automation assessment
 ========================================= */
 
-.zenith-zoho-automation-finder
-.zenith-zoho-automation-finder .zenith-zoho-automation-finder__panel[data-panel="questions"] {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
+.zenith-zoho-automation-finder[data-state="questions"] .zenith-zoho-automation-finder__workspace {
     justify-content: center;
+}
+
+.zenith-zoho-automation-finder[data-state="questions"] .zenith-zoho-automation-finder__workspace > .zenith-zoho-automation-finder__panel[data-panel="questions"] {
     width: 100%;
     max-width: 680px;
     margin: 0 auto;
@@ -1201,10 +1200,10 @@
     box-sizing: border-box;
 }
 
-/* Start Again — retain neutral styling on hover */
+/* Start Again — burgundy outline on hover */
 .zenith-zoho-automation-finder .zenith-zoho-automation-finder__result-secondary:hover {
     background: #fff !important;
-    border-color: #e5ded6 !important;
+    border-color: #a72049 !important;
     color: #252832 !important;
 }
 
